@@ -4,11 +4,17 @@ $bd-line: #ece4da;
 $bd-bg: #faf6f0;
 $bd-brand: #8b4513;
 
+// Odoo'ning `.o_action_manager > .o_action { overflow: hidden }` qoidasidan kuchliroq bo'lishi kerak
+.o_action_manager > .o_action.o_bakery_dashboard,
+.o_bakery_dashboard {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+}
+
 .o_bakery_dashboard {
     background: $bd-bg;
     color: $bd-ink;
     height: 100%;
-    overflow: auto;
     padding: 20px 28px 40px;
 
     .bd-head {
@@ -43,7 +49,8 @@ $bd-brand: #8b4513;
         h2 { font-size: 15px; font-weight: 700; margin: 0; }
     }
     .bd-hint { font-size: 12px; color: $bd-muted; }
-    .bd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .bd-card { min-width: 0; }
     .bd-chart { position: relative; height: 250px; }
     .bd-chart-tall { height: 300px; }
 
@@ -59,6 +66,6 @@ $bd-brand: #8b4513;
 
     @media (max-width: 1200px) {
         .bd-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .bd-grid { grid-template-columns: 1fr; }
+        .bd-grid { grid-template-columns: minmax(0, 1fr); }
     }
 }

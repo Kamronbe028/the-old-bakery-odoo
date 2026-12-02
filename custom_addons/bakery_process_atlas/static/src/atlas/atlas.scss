@@ -7,11 +7,17 @@ $ba-line: #eadbc8;
 $ba-ink: #3b2a1a;
 $ba-muted: #7a6a58;
 
+// Odoo'ning `.o_action_manager > .o_action { overflow: hidden }` qoidasidan kuchliroq bo'lishi kerak
+.o_action_manager > .o_action.o_bakery_atlas,
+.o_bakery_atlas {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+}
+
 .o_bakery_atlas {
     background: $ba-dough;
     color: $ba-ink;
     height: 100%;
-    overflow: auto;
     font-size: 14px;
 
     .ba-top {
