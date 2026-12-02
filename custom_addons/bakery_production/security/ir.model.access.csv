@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_plan_user,bakery.production.plan user,model_bakery_production_plan,mrp.group_mrp_user,1,1,1,0
+access_plan_manager,bakery.production.plan manager,model_bakery_production_plan,mrp.group_mrp_manager,1,1,1,1
+access_plan_line_user,bakery.production.plan.line user,model_bakery_production_plan_line,mrp.group_mrp_user,1,1,1,1
+access_plan_material_user,bakery.production.plan.material user,model_bakery_production_plan_material,mrp.group_mrp_user,1,1,1,1
+access_sim_user,bakery.cost.simulation user,model_bakery_cost_simulation,mrp.group_mrp_user,1,1,1,1
+access_sim_input_user,bakery.cost.simulation.input user,model_bakery_cost_simulation_input,mrp.group_mrp_user,1,1,1,1
+access_sim_result_user,bakery.cost.simulation.result user,model_bakery_cost_simulation_result,mrp.group_mrp_user,1,1,1,1

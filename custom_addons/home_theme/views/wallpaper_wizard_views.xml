@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_home_wallpaper_wizard_form" model="ir.ui.view">
+        <field name="name">home_theme.wallpaper.wizard.form</field>
+        <field name="model">home_theme.wallpaper.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Wallpaper Gallery">
+                <group>
+                    <field name="target" widget="radio" options="{'horizontal': true}"/>
+                </group>
+                <div class="text-muted small mb-2">Click a wallpaper to apply it to the selected mode. The page reloads right away.</div>
+                <div class="d-flex flex-wrap gap-2">
+                        <button name="action_pick" type="object" context="{'wallpaper': 'hacienda'}" class="btn p-0 border rounded overflow-hidden" title="Hacienda"><img src="/home_theme/static/wallpapers/bg_hacienda.png" alt="Hacienda" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'ocean'}" class="btn p-0 border rounded overflow-hidden" title="Ocean"><img src="/home_theme/static/wallpapers/bg_ocean.png" alt="Ocean" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'forest'}" class="btn p-0 border rounded overflow-hidden" title="Forest"><img src="/home_theme/static/wallpapers/bg_forest.png" alt="Forest" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'sunset'}" class="btn p-0 border rounded overflow-hidden" title="Sunset"><img src="/home_theme/static/wallpapers/bg_sunset.png" alt="Sunset" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'plum'}" class="btn p-0 border rounded overflow-hidden" title="Plum"><img src="/home_theme/static/wallpapers/bg_plum.png" alt="Plum" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'graphite'}" class="btn p-0 border rounded overflow-hidden" title="Graphite"><img src="/home_theme/static/wallpapers/bg_graphite.png" alt="Graphite" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'midnight'}" class="btn p-0 border rounded overflow-hidden" title="Midnight"><img src="/home_theme/static/wallpapers/bg_midnight.png" alt="Midnight" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'aurora'}" class="btn p-0 border rounded overflow-hidden" title="Aurora"><img src="/home_theme/static/wallpapers/bg_aurora.png" alt="Aurora" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'slate'}" class="btn p-0 border rounded overflow-hidden" title="Slate"><img src="/home_theme/static/wallpapers/bg_slate.png" alt="Slate" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'daylight'}" class="btn p-0 border rounded overflow-hidden" title="Daylight"><img src="/home_theme/static/wallpapers/bg_daylight.png" alt="Daylight" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'porcelain'}" class="btn p-0 border rounded overflow-hidden" title="Porcelain"><img src="/home_theme/static/wallpapers/bg_porcelain.png" alt="Porcelain" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'linen'}" class="btn p-0 border rounded overflow-hidden" title="Linen"><img src="/home_theme/static/wallpapers/bg_linen.png" alt="Linen" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                        <button name="action_pick" type="object" context="{'wallpaper': 'horizon'}" class="btn p-0 border rounded overflow-hidden" title="Horizon"><img src="/home_theme/static/wallpapers/bg_horizon.png" alt="Horizon" style="height:63px;width:112px;object-fit:cover;display:block;"/></button>
+                </div>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_home_wallpaper_wizard" model="ir.actions.act_window">
+        <field name="name">Wallpaper Gallery</field>
+        <field name="res_model">home_theme.wallpaper.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

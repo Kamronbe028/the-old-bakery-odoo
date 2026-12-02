@@ -1,0 +1,80 @@
+// ============================================================
+//  Enterprise-copy: Bootstrap variable overrides (DARK).
+//  Mirrors web_enterprise/static/src/scss/bootstrap_overridden.dark.scss.
+//  Loads BEFORE our light bootstrap_overridden_ht.scss inside
+//  web.assets_web_dark — first !default definition wins.
+// ============================================================
+
+// Contrast: WCAG AA threshold for auto-contrasted text.
+$min-contrast-ratio: 4.5 !default;
+
+// Links: smaller hover shift, lightened teal on hover.
+$link-shade-percentage: 15% !default;
+$link-hover-color: mix(#FFF, $theme_color_primary, 30%) !default;
+
+// Shadows: black, soft.
+$box-shadow: 0 .5rem 1rem rgba(#000, .3) !default;
+$box-shadow-sm: 0 .125rem .25rem rgba(#000, .15) !default;
+$box-shadow-lg: 0 1rem 3rem rgba(#000, .3) !default;
+$box-shadow-inset: inset 0 1px 2px rgba(#000, .15) !default;
+
+// The info trio is the ONE subtle set Enterprise pins by hand (the rest
+// derive through the inverted functions).
+$info-text-emphasis: shift-color($o-info, 90%) !default;
+$info-bg-subtle: shift-color($o-info, -65%) !default;
+$info-border-subtle: shift-color($o-info, 0%) !default;
+
+// Bootstrap components use the flat elevated surface as active bg.
+$component-active-bg: $o-gray-300 !default;
+
+// &lt;mark&gt; stays light with dark text.
+$mark-bg: #ffdebc !default;
+$mark-color: mix(#000, #ffdebc, 75%) !default;
+
+// Tables: own bg, stronger hover/active factors.
+$table-bg: $o-gray-200 !default;
+$table-border-color: $o-gray-300 !default;
+$table-group-separator-color: $o-gray-300 !default;
+$table-bg-scale: -70% !default;
+$table-striped-bg-factor: .02 !default;
+$table-hover-bg-factor: .1 !default;
+$table-active-bg-factor: .1 !default;
+
+// Forms
+$input-border-color: $o-gray-300 !default;
+$input-placeholder-color: mix($o-gray-500, $o-gray-600) !default;
+$input-focus-bg: inherit !default;
+$form-range-track-bg: $o-gray-300 !default;
+$form-switch-color: rgba(#FFF, .5) !default;
+$form-switch-focus-color: #FFF !default;
+$form-switch-checked-color: $o-gray-200 !default;
+
+// Elevated surfaces: dropdowns / popovers / tooltips.
+$dropdown-bg: $o-gray-300 !default;
+$dropdown-border-color: $o-gray-400 !default;
+$dropdown-header-color: $o-gray-700 !default;
+$card-cap-bg: $o-gray-200 !default;
+$tooltip-color: $o-gray-900 !default;
+$tooltip-bg: $o-gray-300 !default;
+$popover-bg: $o-gray-300 !default;
+$popover-border-color: $o-gray-400 !default;
+
+// Alerts (derived through the inverted functions).
+$alert-bg-scale: -65% !default;
+$alert-border-scale: 0% !default;
+$alert-color-scale: 90% !default;
+
+// List group / kbd — the list selection box ("N selected") is a
+// list-group-item.active: dark elevated surface + accent border, like
+// Enterprise (without this, the LIGHT pale-mint value leaks into dark).
+$list-group-active-color: $theme_color_primary !default;
+$list-group-active-bg: $o-gray-300 !default;
+$list-group-active-border-color: $theme_color_primary !default;
+$list-group-bg: $o-gray-200 !default;
+$kbd-color: $o-gray-200 !default;
+$kbd-bg: $o-gray-900 !default;
+
+// Close "X" (modals / wizards / toasts): Bootstrap bakes $btn-close-color
+// ($black) into an SVG data-URI, so no CSS rule can recolor it later.
+// Enterprise inverts $black in dark; we pin the white here instead.
+$btn-close-color: #FFFFFF !default;

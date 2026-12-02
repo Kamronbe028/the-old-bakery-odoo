@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="home_theme.HomePrefsSelector">
+        <div class="d-flex align-items-center justify-content-between px-3 py-2 w-100 o_home_prefs_selector">
+            <span class="me-3 small"><i class="fa fa-home me-1" title="Home"/>Home</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Home options">
+                <t t-foreach="options" t-as="opt" t-key="opt.field">
+                    <button
+                        type="button"
+                        t-att-class="'btn btn-sm ' + (state[opt.field] ? 'btn-primary' : 'btn-outline-secondary')"
+                        t-on-click="(ev) => this.toggle(ev, opt.field)"
+                        t-att-title="opt.label"
+                        t-att-aria-pressed="state[opt.field] ? 'true' : 'false'"
+                    >
+                        <i t-att-class="'fa ' + opt.icon" t-att-title="opt.label"/>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>

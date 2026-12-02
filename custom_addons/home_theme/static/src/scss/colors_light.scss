@@ -1,0 +1,140 @@
+// Colors — the theme's BASE identity is a faithful copy of the original
+// Odoo Enterprise look: plum brand on buttons, teal actions/links, white
+// navbar chrome and the Enterprise gray scale. Aurora (indigo + navy
+// chrome) lives on as an optional preset in Theme settings.
+
+$theme_color_brand: #714B67;
+$theme_color_primary: #017E84;
+
+$theme_color_success: #28A745;
+$theme_color_info: #17A2B8;
+$theme_color_warning: #FFAC00;
+$theme_color_danger: #DC3545;
+
+// Navbar Colors — Enterprise's white chrome (navbar / sidebar / app rail).
+$theme_color_navbar_bg: #FFFFFF;
+$theme_color_navbar_text: #111827;
+
+// Home Screen Colors
+$theme_color_home_app_text: #111827;
+
+// Home ground: default LIGHT wallpaper (daylight).
+$theme_home_ground: #e7e9ed url("/home_theme/static/wallpapers/bg_daylight.png");
+// App icon tile on the home: white in light mode (Enterprise look).
+$theme_home_tile_bg: #FFFFFF;
+$theme_home_tile_ring: rgba(0, 0, 0, 0.2);
+
+// Enterprise gray scale (Community core ships a different ramp; loading
+// these first makes every surface, border and muted text match Enterprise).
+
+$o-gray-100: #F9FAFB;
+$o-gray-200: #e7e9ed;
+$o-gray-300: #d8dadd;
+$o-gray-400: #9a9ca5;
+$o-gray-500: #7c7f89;
+$o-gray-600: #5f636f;
+$o-gray-700: #374151;
+$o-gray-800: #1F2937;
+$o-gray-900: #111827;
+
+// Override — Enterprise mapping: the BRAND paints the primary buttons
+// (plum), the PRIMARY paints actions & links (teal), exactly like the
+// original Enterprise variables ($o-brand-primary vs $o-action).
+
+$o-community-color: $theme_color_brand;
+$o-enterprise-color: $theme_color_brand;
+$o-enterprise-action-color: $theme_color_primary;
+
+$o-brand-odoo: $theme_color_brand;
+$o-brand-primary: $theme_color_brand;
+$o-action: $theme_color_primary;
+$o-main-link-color: $theme_color_primary;
+
+$o-success: $theme_color_success;
+$o-info: $theme_color_info;
+$o-warning: $theme_color_warning;
+$o-danger: $theme_color_danger;
+
+// Navbar Override — white chrome, dark entries, soft gray hover (Enterprise).
+$o-navbar-background: $theme_color_navbar_bg;
+$o-navbar-entry-color: $theme_color_navbar_text;
+$o-navbar-entry-color--hover: #000000;
+$o-navbar-entry-bg--hover: $o-gray-200;
+$o-navbar-brand-color: $theme_color_navbar_text;
+
+
+// Enterprise neutralizations — Community core derives these from the brand
+// colour; Enterprise pins them (no line under the navbar, red badge with
+// white text, subtle entry radius). Copied so the Marca only paints what it
+// paints on Enterprise.
+$o-navbar-border-bottom: 0;
+$o-navbar-entry-margin-h: 1px;
+$o-navbar-entry-border-radius: 0.25rem;
+$o-navbar-padding-v: 10px;
+$o-navbar-entry-bg--active: unset;
+$o-navbar-entry-color--active: unset;
+$o-navbar-badge-bg: $theme_color_danger;
+$o-navbar-badge-color: #FFFFFF;
+$o-navbar-badge-text-shadow: none;
+
+
+// Component actives, inputs, lists — Enterprise pins (light).
+$o-component-active-color: #000000;
+$o-component-active-bg: mix($theme_color_primary, #FFFFFF, 10%);
+$o-component-active-border: $theme_color_primary;
+$o-list-group-header-color: #000000;
+$o-list-footer-color: #000000;
+$o-list-footer-font-weight: 500;
+$o-form-lightsecondary: $o-gray-200;
+$o-input-padding-y: 1px;
+$o-input-padding-x: 0;
+$o-input-border-required: #000000;
+$o-badge-min-width: 2.7ch;
+
+// Buttons exactly like Enterprise: solid dark hover, pale active with the
+// accent border. The core map-merges these over its own defaults.
+$o-btns-bs-override: (
+    "primary": (
+        background: $theme_color_brand,
+        border: $theme_color_brand,
+        color: #FFFFFF,
+        hover-background: darken($theme_color_brand, 10%),
+        hover-border: darken($theme_color_brand, 10%),
+        hover-color: #FFFFFF,
+        active-background: mix($theme_color_brand, #FFFFFF, 10%),
+        active-border: $theme_color_brand,
+        active-color: $theme_color_brand,
+    ),
+    "secondary": (
+        background: $o-gray-200,
+        border: $o-gray-200,
+        color: $o-gray-900,
+        hover-background: $o-gray-300,
+        hover-border: $o-gray-300,
+        hover-color: #000000,
+        active-background: mix($theme_color_primary, #FFFFFF, 10%),
+        active-border: $theme_color_primary,
+        active-color: #000000,
+    ),
+);
+$o-btns-bs-outline-override: (
+    "secondary": (
+        background: transparent,
+        border: $o-gray-300,
+        color: $o-gray-900,
+        hover-background: $o-gray-200,
+        hover-border: $o-gray-300,
+        hover-color: #000000,
+        active-background: mix($theme_color_primary, #FFFFFF, 10%),
+        active-border: $theme_color_primary,
+        active-color: #000000,
+    ),
+);
+
+$o-theme-text-colors: (
+    "primary": $theme_color_brand,
+    "success": $o-success,
+    "info": $o-info,
+    "warning": $o-warning,
+    "danger": $o-danger,
+);

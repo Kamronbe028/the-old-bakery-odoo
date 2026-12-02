@@ -1,0 +1,198 @@
+// ============================================================
+//  Enterprise-copy BASE look.
+//  Out of the box the home mirrors the original Odoo Enterprise
+//  app switcher: flat light ground behind a seamless transparent
+//  navbar, 850px centered grid and plain captions in the main
+//  text colour. (Icon tiles keep the theme's own look.) Wallpapers, presets
+//  and per-user settings still restyle everything on top.
+//  Loaded after home_screen.scss so these defaults win.
+// ============================================================
+
+// 1) Ground: Enterprise paints a light lilac-gray with soft diagonal
+//    washes behind the whole home (our own gradients, same spirit as its
+//    background artwork).
+$theme_home_ground: #e7e9ed url("/home_theme/static/wallpapers/bg_daylight.png") !default;
+// Tile behind the app icons: white in light, translucent dark surface in
+// dark (per-mode values live in colors_light/colors_dark; these are the
+// fallbacks for customized palette copies that predate the variables).
+$theme_home_tile_bg: #FFFFFF !default;
+$theme_home_tile_ring: rgba(0, 0, 0, 0.2) !default;
+
+:root {
+    --ht-bg: #{$theme_home_ground};
+}
+
+.o_home_app_icon_img {
+    background-color: $theme_home_tile_bg;
+}
+
+body.o_home_menu_background {
+    background: var(--ht-wallpaper, var(--ht-bg));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    // Seamless navbar over the home, ALWAYS — the ground (flat base or
+    // wallpaper) runs behind it, exactly like the Enterprise artwork.
+    .o_main_navbar {
+        background: transparent;
+        border-bottom-color: transparent;
+    }
+}
+
+// The home root paints nothing: the body owns the ground.
+body.o_home_menu_background .o_home_screen_dashboard {
+    background: transparent;
+}
+
+// 2) Grid & cells: the exact Enterprise rhythm — 850px container, six
+//    columns, tight cells, 1rem between rows, nothing else.
+.o_home_apps_grid {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 3rem; // Enterprise's mt-5 below the navbar
+    gap: 0;
+    row-gap: 1rem;
+}
+
+.o_home_app_card {
+    width: 100%;
+    max-width: 141px;
+    min-height: 0;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    justify-content: flex-start;
+}
+
+// Enterprise gives the cell itself no hover surface or lift — only the
+// icon reacts.
+.o_home_app_card:hover:not(.o_dragging) {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.o_home_app_icon_wrapper {
+    margin-bottom: 0;
+}
+
+// 3) Icons: 70px tiles, Enterprise ring + shadow ladder.
+.o_home_app_icon,
+.o_home_app_icon_img {
+    width: 70px;
+    height: 70px;
+    border-radius: 0.375rem;
+    transition: box-shadow ease-in 0.1s, transform ease-in 0.1s;
+    box-shadow: inset 0 0 0 1px $theme_home_tile_ring,
+        0 1px 1px rgba(0, 0, 0, 0.02),
+        0 2px 2px rgba(0, 0, 0, 0.02),
+        0 4px 4px rgba(0, 0, 0, 0.02),
+        0 8px 8px rgba(0, 0, 0, 0.02),
+        0 16px 16px rgba(0, 0, 0, 0.02);
+}
+
+.o_home_app_icon_img {
+    background-color: $theme_home_tile_bg;
+    padding: 10px;
+    object-fit: cover;
+}
+
+.o_home_app_card:hover .o_home_app_icon,
+.o_home_app_card:hover .o_home_app_icon_img {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px $theme_home_tile_ring,
+        0 2px 2px rgba(0, 0, 0, 0.03),
+        0 4px 4px rgba(0, 0, 0, 0.03),
+        0 8px 8px rgba(0, 0, 0, 0.03),
+        0 12px 12px rgba(0, 0, 0, 0.03),
+        0 24px 24px rgba(0, 0, 0, 0.03);
+}
+
+.o_home_app_card:active .o_home_app_icon,
+.o_home_app_card:active .o_home_app_icon_img {
+    transform: translateY(-2px) scale(0.98);
+    transition: none;
+}
+
+// 4) Captions: Enterprise shows them plain, base size, main text colour
+//    (the colour itself comes from the palette's Home App Text).
+.o_home_app_name {
+    font-size: $o-font-size-base;
+    font-weight: 400;
+    margin-top: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+
+    @media (max-width: 767.98px) {
+        font-size: $o-font-size-base-small;
+        font-weight: 500;
+    }
+}
+
+// Navbar entry CSS vars, exactly as web_enterprise pins them.
+.o_main_navbar {
+    --NavBar-entry-color--active: #{$o-component-active-color};
+    --NavBar-entry-borderColor-active: #{$o-component-active-border};
+    --NavBar-entry-backgroundColor--active: #{$o-component-active-bg};
+    --NavBar-entry-backgroundColor--hover: #{$o-gray-200};
+    --NavBar-entry-backgroundColor--focus: #{$o-gray-200};
+    --Dropdown_menu-margin-y: 4px;
+}
+
+// 5) Responsive lock — Enterprise keeps SIX apps per row all the way down
+//    to 768px and only then drops to FOUR; the tiles never shrink and the
+//    grid always starts at the same height (48px under the navbar). These
+//    rules load after home_screen.scss, so they win over its breakpoints.
+.o_home_apps_inner {
+    padding: 0 16px 48px;
+}
+
+@media (max-width: 1400px) {
+    .o_home_apps_grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0;
+        row-gap: 1rem;
+        max-width: 850px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .o_home_apps_grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0;
+        row-gap: 1rem;
+        max-width: 850px;
+    }
+    .o_home_app_card {
+        width: 100%;
+        max-width: 141px;
+        padding: 0.5rem;
+    }
+    .o_home_app_icon,
+    .o_home_app_icon_img {
+        width: 70px;
+        height: 70px;
+    }
+    .o_home_app_icon i {
+        font-size: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .o_home_apps_grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        row-gap: 1rem;
+        max-width: 100%;
+    }
+    .o_home_app_card {
+        padding: 0.25rem;
+    }
+    .o_home_apps_inner {
+        padding: 0 8px 32px;
+    }
+}

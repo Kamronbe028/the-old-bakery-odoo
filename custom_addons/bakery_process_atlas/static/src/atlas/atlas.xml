@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="bakery_process_atlas.ProcessAtlas">
+<div class="o_action o_bakery_atlas">
+    <t t-if="data">
+    <header class="ba-top">
+        <div class="ba-brand">
+            <div class="ba-logo">🥖</div>
+            <div>
+                <div class="ba-company" t-esc="data.company.name"/>
+                <div class="ba-tagline">Biznes jarayonlar atlasi: g'oyadan har bir qadamgacha</div>
+            </div>
+        </div>
+        <nav class="ba-tabs">
+            <t t-foreach="tabs" t-as="tab" t-key="tab.key">
+                <button t-attf-class="ba-tab {{ state.tab === tab.key ? 'active' : '' }}"
+                        t-on-click="() => this.setTab(tab.key)">
+                    <span class="ba-tab-icon" t-esc="tab.icon"/> <t t-esc="tab.label"/>
+                </button>
+            </t>
+        </nav>
+        <button class="btn btn-light ba-refresh" t-on-click="() => this.load()" title="Jonli raqamlarni yangilash">
+            <i t-attf-class="fa fa-refresh {{ state.loading ? 'fa-spin' : '' }}"/>
+        </button>
+    </header>
+
+    <main class="ba-body">
+
+        <!-- 1. BIZNES G'OYA -->
+        <section t-if="state.tab === 'idea'" class="ba-idea">
+            <div class="ba-hero">
+                <div class="ba-hero-text">
+                    <h1>The Old Bakery</h1>
+                    <p>Eski retseptlar, tabiiy xamirturush va har kuni ertalab issiq non.
+                       Quyida kompaniyaning biznes modeli: nima qilamiz, kim uchun, qanday pul topamiz.</p>
+                </div>
+                <div class="ba-mv">
+                    <div class="ba-mv-card">
+                        <div class="ba-mv-title">🎯 <t t-esc="canvas('mission').name"/></div>
+                        <div t-esc="canvas('mission').lines.join(' ')"/>
+                    </div>
+                    <div class="ba-mv-card">
+                        <div class="ba-mv-title">🔭 <t t-esc="canvas('vision').name"/></div>
+                        <div t-esc="canvas('vision').lines.join(' ')"/>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="ba-h2">Business Model Canvas</h2>
+            <div class="ba-canvas">
+                <t t-foreach="[
+                    ['key_partners', 'kp', '🤝'], ['key_activities', 'ka', '⚙️'], ['key_resources', 'kr', '🧱'],
+                    ['value_propositions', 'vp', '💎'], ['customer_relationships', 'cr', '💬'],
+                    ['channels', 'ch', '📣'], ['customer_segments', 'cs', '👥'],
+                    ['cost_structure', 'co', '💸'], ['revenue_streams', 'rs', '💰']]" t-as="cell" t-key="cell[0]">
+                    <div t-attf-class="ba-cell ba-{{ cell[1] }}">
+                        <div class="ba-cell-title"><t t-esc="cell[2]"/> <t t-esc="canvas(cell[0]).name"/></div>
+                        <ul>
+                            <li t-foreach="canvas(cell[0]).lines" t-as="line" t-key="line_index" t-esc="line"/>
+                        </ul>
+                    </div>
+                </t>
+            </div>
+
+            <div class="ba-next">
+                <span>Keyingi qadam: bu g'oya qanday qilib ishlayotgan kompaniyaga aylandi?</span>
+                <button class="btn btn-primary" t-on-click="() => this.setTab('journey')">Yo'l xaritasini ko'rish →</button>
+            </div>
+        </section>
+
+        <!-- 2. G'OYADAN OCHILISHGACHA -->
+        <section t-if="state.tab === 'journey' and journey" class="ba-journey">
+            <h2 class="ba-h2"><t t-esc="journey.icon"/> <t t-esc="journey.name"/> <small t-esc="journey.subtitle"/></h2>
+            <p class="ba-lead" t-esc="journey.summary"/>
+            <div class="ba-timeline">
+                <t t-foreach="journey.steps" t-as="step" t-key="step.id">
+                    <div class="ba-tl-item">
+                        <div class="ba-tl-dot" t-attf-style="background: {{ rolesById[step.role_id].color }}">
+                            <t t-esc="step_index + 1"/>
+                        </div>
+                        <div class="ba-tl-card">
+                            <div class="ba-tl-head">
+                                <span class="ba-tl-name" t-esc="step.name"/>
+                                <span class="ba-role-chip" t-attf-style="--c: {{ rolesById[step.role_id].color }}">
+                                    <t t-esc="rolesById[step.role_id].icon"/> <t t-esc="rolesById[step.role_id].name"/>
+                                </span>
+                            </div>
+                            <p t-esc="step.description"/>
+                            <div t-if="step.count !== null" class="ba-tl-live">
+                                <span class="ba-live-dot"/> Odoo'da hozir: <b t-esc="step.count"/> <t t-esc="step.kpi_label"/>
+                                <a href="#" class="ms-2" t-on-click.prevent="() => this.openStep(step)">ochish →</a>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <div class="ba-next">
+                <span>Kompaniya ochildi. Endi u qanday qiymat yaratadi?</span>
+                <button class="btn btn-primary" t-on-click="() => this.setTab('chain')">Qiymat zanjiri →</button>
+            </div>
+        </section>
+
+        <!-- 3. QIYMAT ZANJIRI -->
+        <section t-if="state.tab === 'chain'" class="ba-chain">
+            <h2 class="ba-h2">🔗 Qiymat zanjiri <small>Porter value chain</small></h2>
+            <p class="ba-lead">Undan mijozning dasturxonigacha. Har bir bo'g'inda qaysi jarayonlar ishlaydi?
+                Jarayonni bossangiz, uning diagrammasi ochiladi.</p>
+            <div class="ba-chain-support">
+                <div class="ba-chain-label">Qo'llab-quvvatlovchi faoliyat</div>
+                <div class="ba-chain-items">
+                    <t t-foreach="supportProcesses" t-as="p" t-key="p.id">
+                        <button class="ba-proc-pill" t-attf-style="--c: {{ p.color }}" t-on-click="() => this.openProcess(p.id)">
+                            <t t-esc="p.icon"/> <t t-esc="p.name"/>
+                        </button>
+                    </t>
+                    <span class="ba-proc-pill static">💻 Odoo ERP (axborot tizimi)</span>
+                </div>
+            </div>
+            <div class="ba-chain-row">
+                <t t-foreach="primaryStages" t-as="stage" t-key="stage.key">
+                    <div class="ba-chevron">
+                        <div class="ba-chevron-title" t-esc="stage.name"/>
+                        <t t-foreach="stage.processes" t-as="p" t-key="p.id">
+                            <button class="ba-proc-pill" t-attf-style="--c: {{ p.color }}" t-on-click="() => this.openProcess(p.id)">
+                                <t t-esc="p.icon"/> <t t-esc="p.name"/>
+                                <small t-esc="p.subtitle"/>
+                            </button>
+                        </t>
+                    </div>
+                </t>
+                <div class="ba-margin">Foyda<br/>marjasi</div>
+            </div>
+            <div class="ba-flow">
+                🌾 Un → 📦 Ombor → 🔥 Pech → 🚐 Yetkazish → 🧾 Kassa → 😊 Mijoz → 💰 Pul → 🌾 Yana un
+            </div>
+        </section>
+
+        <!-- 4. JARAYONLAR -->
+        <section t-if="state.tab === 'process' and process" class="ba-process">
+            <div class="ba-proc-list">
+                <t t-foreach="operationalProcesses" t-as="p" t-key="p.id">
+                    <button t-attf-class="ba-proc-item {{ p.id === process.id ? 'active' : '' }}"
+                            t-attf-style="--c: {{ p.color }}" t-on-click="() => this.openProcess(p.id)">
+                        <span class="ba-proc-icon" t-esc="p.icon"/>
+                        <span>
+                            <span class="d-block" t-esc="p.name"/>
+                            <small t-esc="p.subtitle"/>
+                        </span>
+                    </button>
+                </t>
+            </div>
+
+            <div class="ba-proc-main">
+                <div class="ba-proc-head" t-attf-style="--c: {{ process.color }}">
+                    <button class="btn btn-light btn-sm" t-on-click="() => this.prevProcess()">←</button>
+                    <div class="flex-grow-1">
+                        <h2><t t-esc="process.icon"/> <t t-esc="process.name"/> <small t-esc="process.subtitle"/></h2>
+                        <p t-esc="process.summary"/>
+                    </div>
+                    <button class="btn btn-light btn-sm" t-on-click="() => this.nextProcess()">→</button>
+                </div>
+
+                <div class="ba-facts">
+                    <div class="ba-fact"><div class="ba-fact-t">▶ Nima boshlab beradi</div><div t-esc="process.trigger"/></div>
+                    <div class="ba-fact"><div class="ba-fact-t">🎯 Maqsad</div><div t-esc="process.objective"/></div>
+                    <div class="ba-fact"><div class="ba-fact-t">🏁 Natija</div><div t-esc="process.outcome"/></div>
+                    <div class="ba-fact"><div class="ba-fact-t">📈 KPI</div>
+                        <ul><li t-foreach="process.kpis" t-as="k" t-key="k_index" t-esc="k"/></ul>
+                    </div>
+                </div>
+
+                <div class="ba-diagram-wrap">
+                    <t t-set="dg" t-value="diagram"/>
+                    <svg class="ba-diagram" t-att-width="dg.width" t-att-height="dg.height"
+                         t-att-viewBox="'0 0 ' + dg.width + ' ' + dg.height">
+                        <defs>
+                            <marker id="ba-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+                            </marker>
+                        </defs>
+                        <!-- yo'laklar -->
+                        <t t-foreach="dg.lanes" t-as="lane" t-key="lane.id">
+                            <rect x="0" t-att-y="lane.y" t-att-width="dg.width" t-att-height="lane.height"
+                                  t-att-class="lane.index % 2 ? 'ba-lane odd' : 'ba-lane'"/>
+                            <rect x="0" t-att-y="lane.y" width="6" t-att-height="lane.height" t-att-fill="lane.role.color"/>
+                            <text x="18" t-att-y="lane.y + lane.height / 2 - (lane.labelLines.length - 1) * 8 + 4" class="ba-lane-label">
+                                <t t-foreach="lane.labelLines" t-as="ln" t-key="ln_index">
+                                    <tspan x="18" t-att-dy="ln_index ? 16 : 0"><t t-if="!ln_index" t-esc="lane.role.icon + ' '"/><t t-esc="ln"/></tspan>
+                                </t>
+                            </text>
+                            <line t-att-x1="0" t-att-x2="dg.width" t-att-y1="lane.y + lane.height" t-att-y2="lane.y + lane.height" class="ba-lane-sep"/>
+                        </t>
+                        <line x1="176" x2="176" y1="0" t-att-y2="dg.height" class="ba-lane-sep"/>
+                        <!-- strelkalar -->
+                        <t t-foreach="dg.edges" t-as="e" t-key="e.key">
+                            <path t-att-d="e.d" class="ba-edge" marker-end="url(#ba-arrow)"/>
+                            <t t-if="e.label">
+                                <rect t-att-x="e.labelX - 3" t-att-y="e.labelY - 12" t-att-width="e.label.length * 7 + 8" height="16" rx="4" class="ba-edge-label-bg"/>
+                                <text t-att-x="e.labelX + 1" t-att-y="e.labelY" class="ba-edge-label" t-esc="e.label"/>
+                            </t>
+                        </t>
+                        <!-- tugunlar -->
+                        <t t-foreach="dg.nodes" t-as="n" t-key="n.step.id">
+                            <g t-attf-class="ba-node ba-node-{{ n.step.type }} {{ n.selected ? 'selected' : '' }}"
+                               t-on-click="() => this.selectStep(n.step)">
+                                <t t-if="n.step.type === 'decision'">
+                                    <polygon t-att-points="n.diamond" class="ba-shape"/>
+                                </t>
+                                <t t-else="">
+                                    <rect t-att-x="n.x" t-att-y="n.y" t-att-width="n.w" t-att-height="n.h"
+                                          t-att-rx="(n.step.type === 'start' or n.step.type === 'end') ? n.h / 2 : 10"
+                                          class="ba-shape"/>
+                                </t>
+                                <text class="ba-node-text" text-anchor="middle">
+                                    <t t-foreach="n.lines" t-as="ln" t-key="ln_index">
+                                        <tspan t-att-x="n.cx" t-att-y="ln.y" t-esc="ln.text"/>
+                                    </t>
+                                </text>
+                                <t t-if="n.hasCount">
+                                    <circle t-att-cx="n.x + n.w - 4" t-att-cy="n.y + 2" r="14" class="ba-badge" t-att-fill="dg.color"/>
+                                    <text t-att-x="n.x + n.w - 4" t-att-y="n.y + 6.5" text-anchor="middle" class="ba-badge-text" t-esc="n.step.count"/>
+                                </t>
+                                <t t-if="n.linked and !n.hasCount">
+                                    <text t-att-x="n.x + n.w - 14" t-att-y="n.y + 16" class="ba-link-ico">↗</text>
+                                </t>
+                            </g>
+                        </t>
+                    </svg>
+                </div>
+                <div class="ba-legend">
+                    <span><i class="ba-lg pill"/> Boshlanish / tugash</span>
+                    <span><i class="ba-lg box"/> Vazifa</span>
+                    <span><i class="ba-lg dia"/> Qaror</span>
+                    <span><i class="ba-lg badge" t-attf-style="background: {{ process.color }}"/> Odoo'dagi jonli raqam</span>
+                    <span class="text-muted">Qadamni bosing: tafsilot va Odoo'dagi joyi chiqadi.</span>
+                </div>
+
+                <div t-if="selectedStep" class="ba-step-panel" t-attf-style="--c: {{ rolesById[selectedStep.role_id].color }}">
+                    <div class="ba-step-panel-head">
+                        <div>
+                            <div class="ba-step-type" t-esc="stepTypes[selectedStep.type]"/>
+                            <h3 t-esc="selectedStep.name"/>
+                        </div>
+                        <button class="btn-close" t-on-click="() => this.selectStep(selectedStep)"/>
+                    </div>
+                    <span class="ba-role-chip" t-attf-style="--c: {{ rolesById[selectedStep.role_id].color }}">
+                        <t t-esc="rolesById[selectedStep.role_id].icon"/> <t t-esc="rolesById[selectedStep.role_id].name"/>
+                    </span>
+                    <p class="mt-2" t-esc="selectedStep.description"/>
+                    <div t-if="selectedStep.count !== null" class="ba-tl-live">
+                        <span class="ba-live-dot"/> Hozir Odoo'da: <b t-esc="selectedStep.count"/> <t t-esc="selectedStep.kpi_label"/>
+                    </div>
+                    <button t-if="selectedStep.res_model or selectedStep.action_xmlid" class="btn btn-primary mt-2"
+                            t-on-click="() => this.openStep(selectedStep)">Odoo'da ochish →</button>
+                    <div t-else="" class="text-muted small mt-2">Bu qadam tizimdan tashqarida bajariladi (qo'l mehnati yoki tashqi tomon).</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ROLLAR -->
+        <section t-if="state.tab === 'roles'" class="ba-roles">
+            <h2 class="ba-h2">👥 Kim nima qiladi? <small>Rollar × jarayonlar matritsasi</small></h2>
+            <p class="ba-lead">Raqam: rol shu jarayonda nechta qadamni bajaradi. Katakni bossangiz, diagramma ochiladi.</p>
+            <div class="ba-matrix-wrap">
+                <table class="ba-matrix">
+                    <thead>
+                        <tr>
+                            <th>Rol</th>
+                            <th t-foreach="data.processes" t-as="p" t-key="p.id" t-attf-style="--c: {{ p.color }}">
+                                <div class="ba-mx-proc"><t t-esc="p.icon"/><br/><t t-esc="p.name"/></div>
+                            </th>
+                            <th>Jami</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="data.roles" t-as="role" t-key="role.id">
+                            <td class="ba-mx-role">
+                                <span class="ba-role-chip" t-attf-style="--c: {{ role.color }}"><t t-esc="role.icon"/> <t t-esc="role.name"/></span>
+                                <div class="ba-mx-desc" t-esc="role.description"/>
+                            </td>
+                            <t t-foreach="data.processes" t-as="p" t-key="p.id">
+                                <t t-set="cnt" t-value="roleCount(role, p)"/>
+                                <td t-attf-class="ba-mx-cell {{ cnt ? 'on' : '' }}" t-attf-style="--c: {{ role.color }}"
+                                    t-on-click="() => this.onMatrixCell(role, p)">
+                                    <span t-if="cnt" t-esc="cnt"/>
+                                </td>
+                            </t>
+                            <td class="ba-mx-total" t-esc="roleTotal(role)"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. LUG'AT -->
+        <section t-if="state.tab === 'glossary'" class="ba-glossary">
+            <h2 class="ba-h2">📖 Lug'at <small>Odoo va biznes atamalari oddiy tilda</small></h2>
+            <input class="form-control ba-search" placeholder="Qidirish: BoM, lot, FEFO..." t-model="state.glossaryQuery"/>
+            <div class="ba-gl-grid">
+                <div class="ba-gl-card" t-foreach="glossary" t-as="g" t-key="g.term">
+                    <div class="ba-gl-term" t-esc="g.term"/>
+                    <div class="ba-gl-short" t-esc="g.short"/>
+                    <p t-esc="g.definition"/>
+                </div>
+            </div>
+            <div class="ba-ideas-box">
+                <div>
+                    <b>💡 G'oyalar banki</b>: xodimlar jarayonni yaxshilash bo'yicha takliflar yozadi.
+                    <span class="ms-2" t-foreach="data.ideas" t-as="s" t-key="s.key">
+                        <span class="badge text-bg-light me-1"><t t-esc="s.name"/>: <t t-esc="s.count"/></span>
+                    </span>
+                </div>
+                <button class="btn btn-secondary" t-on-click="() => this.openIdeas()">G'oyalarni ochish</button>
+            </div>
+        </section>
+    </main>
+    </t>
+</div>
+</t>
+
+</templates>

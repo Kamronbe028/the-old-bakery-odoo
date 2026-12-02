@@ -1,0 +1,270 @@
+// Colors — Enterprise-original dark palette (matches web_enterprise's
+// primary_variables.dark.scss): plum brand, teal actions, dark gray chrome.
+
+$theme_color_brand: #6B3E66;
+$theme_color_primary: #02C7B5;
+
+$theme_color_success: #1DC959;
+$theme_color_info: #6AB5FB;
+$theme_color_warning: #FBB56A;
+$theme_color_danger: #FF5757;
+
+// Navbar Colors — Aurora's original navy chrome (navbar / sidebar / app rail).
+$theme_color_navbar_bg: #262A36;
+$theme_color_navbar_text: #D1D1D1;
+
+// Home Screen Colors
+$theme_color_home_app_text: #B1B3BC;
+
+// ============================================================
+//  Dark mode base palette
+//
+//  Odoo 19 Community has no native dark backend (color_scheme()
+//  returns "light" and nothing inverts the core palette — that
+//  is an Enterprise feature). home_theme provides it here.
+//
+//  This file is compiled early in the dark bundle
+//  (web.assets_web_dark), before the core `!default` variables,
+//  so overriding the gray scale and a few base surfaces makes the
+//  whole backend recompile dark and "activates" Odoo's built-in
+//  *.dark.scss component styles.
+//
+//  Gray scale is semantic: 100 = darkest surface, 900 = lightest
+//  text. Derived variables ($o-main-text-color, $o-main-color-muted,
+//  $o-component-active-bg, ...) inherit from these automatically.
+//
+//  NOTE: $o-white / $o-black are NOT defined yet at this point in the
+//  bundle (primary_variables.scss loads later), so use literal colors
+//  (#fff / #000) here, never $o-white / $o-black.
+// ============================================================
+
+// Home ground: default DARK wallpaper (slate).
+$theme_home_ground: #080D19 url("/home_theme/static/wallpapers/bg_slate.png");
+// App icon tile on the home: translucent dark surface in dark mode, like
+// Enterprise (a subtle elevated square, never white).
+$theme_home_tile_bg: rgba(255, 255, 255, 0.06);
+$theme_home_tile_ring: rgba(255, 255, 255, 0.08);
+
+// -- Odoo gray scale (inverted for dark) --
+$o-gray-100: #1B1D26;
+$o-gray-200: #262A36;
+$o-gray-300: #3C3E4B;
+$o-gray-400: #5A5E6B;
+$o-gray-500: #6B707F;
+$o-gray-600: #7E8392;
+$o-gray-700: #B1B3BC;
+$o-gray-800: #D1D1D1;
+$o-gray-900: #E4E4E4;
+
+// -- Bootstrap gray scale (mirror) --
+$gray-100: $o-gray-100;
+$gray-200: $o-gray-200;
+$gray-300: $o-gray-300;
+$gray-400: $o-gray-400;
+$gray-500: $o-gray-500;
+$gray-600: $o-gray-600;
+$gray-700: $o-gray-700;
+$gray-800: $o-gray-800;
+$gray-900: $o-gray-900;
+
+// -- Base surfaces & text (literal defaults that don't derive from grays) --
+// <code> (e.g. the technical app names in the Apps kanban): Enterprise dark
+// lightens it from the core #d2317b to a readable lilac.
+$o-main-code-color: #c58bc8;
+$o-view-background-color: #262A36;
+$o-main-text-color: #E4E4E4;
+$o-main-headings-color: #EDEDEF;
+
+// -- Bootstrap body & borders --
+$body-bg: #1B1D26;
+$body-color: #E4E4E4;
+$body-secondary-color: rgba(#E4E4E4, 0.72);
+$body-tertiary-color: rgba(#E4E4E4, 0.5);
+$body-secondary-bg: #262A36;
+$body-tertiary-bg: #3C3E4B;
+$border-color: rgba(#E4E4E4, 0.16);
+$border-color-translucent: rgba(#E4E4E4, 0.16);
+
+// -- Component surfaces that default to white/literal (don't derive from
+//    the gray scale). These are the dropdowns/popovers that stay white and
+//    the panels with no contrast in dark mode. --
+$popover-bg: $o-gray-300;            // popover-based menus (status submenu, etc.)
+$dropdown-bg: $o-gray-200;
+$toast-background-color: rgba($o-gray-200, 0.96);
+$nav-tabs-link-active-bg: $o-gray-200;
+$nav-tabs-link-active-border-color: $o-gray-400;
+$input-placeholder-color: $o-gray-500;
+
+// -- Bootstrap 5.3 "subtle" backgrounds + emphasis text --
+//    Used by alerts, badges and the settings highlight bars (e.g. the POS
+//    "new shop" banner). Defaults are very light tints, so we darken them. --
+$primary-bg-subtle: #2A2029;
+$secondary-bg-subtle: $o-gray-200;
+$success-bg-subtle: #122a1b;
+$info-bg-subtle: #112a33;
+$warning-bg-subtle: #2f2611;
+$danger-bg-subtle: #2f1a1a;
+$light-bg-subtle: $o-gray-200;
+$dark-bg-subtle: $o-gray-100;
+
+$primary-text-emphasis: #7FD6CD;
+$secondary-text-emphasis: $o-gray-700;
+$success-text-emphasis: #7ee0a0;
+$info-text-emphasis: #8fd3f4;
+$warning-text-emphasis: #f0c674;
+$danger-text-emphasis: #f1a0a0;
+
+// Override
+
+$o-community-color: $theme_color_brand;
+$o-enterprise-color: $theme_color_brand;
+$o-enterprise-action-color: $theme_color_primary;
+
+$o-brand-odoo: $theme_color_brand;
+$o-brand-primary: $theme_color_brand;
+$o-action: $theme_color_primary;
+$o-main-link-color: $theme_color_primary;
+
+$o-success: $theme_color_success;
+$o-info: $theme_color_info;
+$o-warning: $theme_color_warning;
+$o-danger: $theme_color_danger;
+
+// Navbar Override
+$o-navbar-background: $theme_color_navbar_bg;
+$o-navbar-entry-color: $theme_color_navbar_text;
+$o-navbar-entry-color--hover: #FFFFFF;
+$o-navbar-brand-color: $theme_color_navbar_text;
+
+
+// Enterprise neutralizations — Community core derives these from the brand
+// colour; Enterprise pins them (no line under the navbar, red badge with
+// white text, subtle entry radius). Copied so the Marca only paints what it
+// paints on Enterprise.
+$o-navbar-border-bottom: 0;
+$o-navbar-entry-margin-h: 1px;
+$o-navbar-entry-border-radius: 0.25rem;
+$o-navbar-padding-v: 10px;
+$o-navbar-entry-bg--active: unset;
+$o-navbar-entry-color--active: unset;
+$o-navbar-badge-bg: $theme_color_danger;
+$o-navbar-badge-color: #FFFFFF;
+$o-navbar-badge-text-shadow: none;
+
+
+// Component actives, inputs, lists — Enterprise pins (dark).
+$o-component-active-color: #FFFFFF;
+$o-component-active-bg: mix($theme_color_primary, $o-gray-300, 10%);
+$o-component-active-border: $theme_color_primary;
+$o-list-group-header-color: #FFFFFF;
+$o-list-footer-color: #FFFFFF;
+$o-list-footer-font-weight: 500;
+$o-form-lightsecondary: $o-gray-300;
+$o-input-border-required: #FFFFFF;
+$light: $o-gray-300;
+$dark: $o-gray-700;
+
+// Dark buttons like Enterprise: hovers LIGHTEN, active lightens more.
+$o-btns-bs-override: (
+    "primary": (
+        background: $theme_color_brand,
+        border: $theme_color_brand,
+        color: #FFFFFF,
+        hover-background: lighten($theme_color_brand, 5%),
+        hover-border: lighten($theme_color_brand, 5%),
+        hover-color: #FFFFFF,
+        active-background: lighten($theme_color_brand, 10%),
+        active-border: lighten($theme_color_brand, 10%),
+        active-color: #FFFFFF,
+    ),
+    "secondary": (
+        background: $o-gray-300,
+        border: $o-gray-300,
+        color: $o-gray-900,
+        hover-background: $o-gray-400,
+        hover-border: $o-gray-400,
+        hover-color: $o-gray-900,
+        active-background: mix($theme_color_primary, $o-gray-100, 15%),
+        active-border: lighten($theme_color_primary, 10%),
+        active-color: #FFFFFF,
+    ),
+    "light": (
+        background: $o-gray-200,
+        border: $o-gray-200,
+        color: $o-gray-900,
+        hover-background: $o-gray-300,
+        hover-border: $o-gray-300,
+        hover-color: #FFFFFF,
+        active-background: mix($theme_color_primary, $o-gray-100, 15%),
+        active-border: darken($theme_color_primary, 10%),
+        active-color: #FFFFFF,
+    ),
+    "danger": (
+        background: $theme_color_danger,
+        border: $theme_color_danger,
+        color: #FFFFFF,
+        hover-background: lighten($theme_color_danger, 5%),
+        hover-border: lighten($theme_color_danger, 5%),
+        hover-color: #FFFFFF,
+        active-background: lighten($theme_color_danger, 10%),
+        active-border: lighten($theme_color_danger, 10%),
+        active-color: #FFFFFF,
+    ),
+);
+$o-btns-bs-outline-override: (
+    "primary": (
+        background: transparent,
+        border: lighten($theme_color_brand, 25%),
+        color: lighten($theme_color_brand, 25%),
+        hover-background: lighten($theme_color_brand, 5%),
+        hover-border: lighten($theme_color_brand, 5%),
+        hover-color: #FFFFFF,
+        active-background: lighten($theme_color_brand, 10%),
+        active-border: lighten($theme_color_brand, 10%),
+        active-color: #FFFFFF,
+    ),
+    "secondary": (
+        background: transparent,
+        border: $o-gray-300,
+        color: $o-gray-900,
+        hover-background: $o-gray-300,
+        hover-border: $o-gray-300,
+        hover-color: #FFFFFF,
+        active-background: mix($theme_color_primary, $o-gray-100, 15%),
+        active-border: lighten($theme_color_primary, 10%),
+        active-color: #FFFFFF,
+    ),
+);
+
+$o-theme-text-colors: (
+    // readable lightened brand for text, like Enterprise's #b972a6
+    "primary": lighten($theme_color_brand, 25%),
+    "success": $o-success,
+    "info": $o-info,
+    "warning": $o-warning,
+    "danger": $o-danger,
+);
+
+// ============================================================
+//  (B) Text & states that default to black/$o-black.
+//  On dark surfaces they become invisible, so flip them to the
+//  light end of the (inverted) gray scale. Placed at the end so
+//  $o-brand-primary and the gray ramp are already defined.
+// ============================================================
+$o-component-active-color: $o-gray-900;            // text on active components
+$o-list-group-active-color: $o-gray-900;           // selected list row text
+$o-list-group-active-bg: mix($o-brand-primary, $o-gray-100, 22%);
+
+$dropdown-link-color: $o-gray-800;
+$dropdown-link-hover-color: $o-gray-900;
+$dropdown-link-active-color: $o-gray-900;
+$dropdown-link-hover-bg: rgba(#fff, 0.08);
+
+// ============================================================
+//  (C) Contrast traps: light-on-light / dark-on-dark once the
+//  gray scale is inverted.
+// ============================================================
+$tooltip-bg: $o-gray-300;
+$tooltip-color: $o-gray-900;
+$card-cap-bg: rgba(#fff, 0.04);
+$o-list-group-header-color: $o-gray-200;

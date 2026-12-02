@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bakery_cost_simulation_form" model="ir.ui.view">
+        <field name="name">bakery.cost.simulation.form</field>
+        <field name="model">bakery.cost.simulation</field>
+        <field name="arch" type="xml">
+            <form string="Narx simulyatori">
+                <div class="alert alert-info" role="alert">
+                    Xomashyo narxi necha foizga o'zgarishini yozing (masalan un uchun <b>15</b>) va
+                    "Hisoblash" ni bosing. Har bir mahsulot tannarxi va marjasi qanday o'zgarishi ko'rinadi.
+                </div>
+                <field name="computed" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <notebook>
+                    <page string="1. Xomashyo narxlari" name="inputs">
+                        <field name="input_ids">
+                            <list editable="bottom" create="0" delete="0"
+                                  decoration-danger="change_pct &gt; 0" decoration-success="change_pct &lt; 0">
+                                <field name="product_id" force_save="1"/>
+                                <field name="uom_id"/>
+                                <field name="current_price"/>
+                                <field name="change_pct" class="fw-bold"/>
+                                <field name="new_price"/>
+                                <field name="currency_id" column_invisible="1"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="2. Mahsulotlarga ta'siri" name="results" invisible="not computed">
+                        <field name="result_ids" readonly="1">
+                            <list decoration-danger="new_margin_pct &lt; 30" decoration-warning="impact_pct &gt; 0">
+                                <field name="product_tmpl_id"/>
+                                <field name="old_cost"/>
+                                <field name="new_cost"/>
+                                <field name="impact_pct"/>
+                                <field name="old_margin_pct"/>
+                                <field name="new_margin_pct" class="fw-bold"/>
+                                <field name="list_price"/>
+                                <field name="suggested_price"/>
+                                <button name="action_apply_price" type="object" string="Narxni qo'llash"
+                                        icon="fa-check" class="btn-link"
+                                        confirm="Mahsulotning sotuv narxi taklif narxga o'zgartiriladi. Davom etasizmi?"/>
+                                <field name="currency_id" column_invisible="1"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_compute" type="object" string="Hisoblash" class="btn-primary"/>
+                    <button name="action_reset" type="object" string="Nolga qaytarish"/>
+                    <button string="Yopish" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bakery_cost_simulation" model="ir.actions.act_window">
+        <field name="name">Narx simulyatori</field>
+        <field name="res_model">bakery.cost.simulation</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

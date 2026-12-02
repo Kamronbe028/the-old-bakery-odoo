@@ -1,0 +1,69 @@
+// ============================================================
+//  Enterprise-copy: Bootstrap variable overrides (LIGHT).
+//  Mirrors web_enterprise/static/src/scss/bootstrap_overridden.scss.
+//  Loads BEFORE web/static/src/scss/bootstrap_overridden.scss in
+//  web._assets_backend_helpers — everything uses !default so the
+//  first definition wins (same mechanics Enterprise relies on).
+// ============================================================
+
+// Options: Enterprise enables BS shadows globally, then zeroes the
+// decorative ones it does not want (buttons, inputs...).
+$enable-shadows: true !default;
+
+// Components — Enterprise squares these off.
+$component-active-color: unset !default;
+$component-active-bg: mix($theme_color_primary, #FFFFFF, 10%) !default;
+$nav-tabs-border-radius: 0 !default;
+$nav-pills-border-radius: 0 !default;
+$card-border-radius: 0 !default;
+$accordion-border-radius: 0 !default;
+$toast-border-radius: 0 !default;
+$badge-border-radius: 0 !default;
+$progress-border-radius: 0 !default;
+$list-group-border-radius: 0 !default;
+$thumbnail-border-radius: 0 !default;
+$form-check-input-border-radius: 0 !default;
+
+// Typography
+$h1-font-size: $o-font-size-base * 2.4 !default;
+
+// Buttons: instant response, no halos.
+$btn-transition: none !default;
+$btn-box-shadow: 0 !default;
+$btn-active-box-shadow: 0 !default;
+$btn-focus-box-shadow: 0 !default;
+
+// Dropdowns
+$dropdown-box-shadow: 0 .3rem 1rem rgba(#000, .1) !default;
+
+// Forms: lighter borders, white focus, teal focus ring colour, no halo,
+// teal square checkboxes.
+$input-border-color: $o-gray-200 !default;
+$input-box-shadow: 0 !default;
+$input-focus-bg: $o-white !default;
+$input-focus-box-shadow: 0 !default;
+$input-focus-border-color: mix($theme_color_primary, $o-gray-200) !default;
+$form-check-input-checked-color: $o-white !default;
+$form-check-input-checked-border-color: $theme_color_primary !default;
+$form-check-input-checked-bg-color: $theme_color_primary !default;
+$form-select-focus-box-shadow: 0 !default;
+$form-range-track-box-shadow: 0 !default;
+
+// Navs: nav links in text colour, active tab = underline style.
+$nav-link-color: $o-gray-900 !default;
+$nav-tabs-link-active-color: #000000 !default;
+$nav-tabs-link-active-bg: transparent !default;
+
+// Badges / Alerts / Progress / List group / Thumbnails / Breadcrumbs
+$badge-font-weight: normal !default;
+$alert-border-width: 0 !default;
+$progress-box-shadow: 0 !default;
+$list-group-active-color: $theme_color_primary !default;
+$list-group-active-bg: mix($theme_color_primary, #FFFFFF, 10%) !default;
+$list-group-active-border-color: $theme_color_primary !default;
+$thumbnail-box-shadow: 0 !default;
+$breadcrumb-active-color: $o-gray-900 !default;
+
+// Color system: Enterprise's .bg-light is pure white.
+$light: $o-white !default;
+$dark: $o-gray-900 !default;

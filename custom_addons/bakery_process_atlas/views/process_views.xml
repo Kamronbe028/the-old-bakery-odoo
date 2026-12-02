@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Jarayon -->
+    <record id="view_bakery_process_list" model="ir.ui.view">
+        <field name="name">bakery.process.list</field>
+        <field name="model">bakery.process</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="icon"/>
+                <field name="name"/>
+                <field name="subtitle"/>
+                <field name="chain_stage"/>
+                <field name="step_count" string="Qadamlar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bakery_process_form" model="ir.ui.view">
+        <field name="name">bakery.process.form</field>
+        <field name="model">bakery.process</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_atlas" type="object" string="Diagrammada ko'rish" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="icon" class="oe_inline" placeholder="🥖"/> <field name="name" class="oe_inline"/></h1>
+                        <field name="subtitle" placeholder="Procure-to-Pay"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="chain_stage"/>
+                            <field name="color" widget="color"/>
+                        </group>
+                        <group>
+                            <field name="trigger"/>
+                            <field name="outcome"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Qadamlar">
+                            <field name="step_ids">
+                                <list>
+                                    <field name="col"/>
+                                    <field name="name"/>
+                                    <field name="role_id"/>
+                                    <field name="step_type"/>
+                                    <field name="next_step_ids" widget="many2many_tags"/>
+                                    <field name="res_model" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Maqsad va KPI">
+                            <group>
+                                <field name="summary"/>
+                                <field name="objective"/>
+                                <field name="kpis"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bakery_process" model="ir.actions.act_window">
+        <field name="name">Jarayonlar</field>
+        <field name="res_model">bakery.process</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Qadam -->
+    <record id="view_bakery_step_form" model="ir.ui.view">
+        <field name="name">bakery.process.step.form</field>
+        <field name="model">bakery.process.step</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="process_id"/>
+                            <field name="name"/>
+                            <field name="role_id"/>
+                            <field name="step_type"/>
+                            <field name="col"/>
+                        </group>
+                        <group>
+                            <field name="next_step_ids" widget="many2many_tags"/>
+                            <field name="edge_label"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Bu qadamda nima qilinadi..."/>
+                    <group string="Odoo bilan bog'lash">
+                        <field name="res_model" placeholder="mrp.production"/>
+                        <field name="domain" placeholder="[('state', '=', 'confirmed')]"/>
+                        <field name="kpi_label"/>
+                        <field name="action_xmlid"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Rol -->
+    <record id="view_bakery_role_list" model="ir.ui.view">
+        <field name="name">bakery.role.list</field>
+        <field name="model">bakery.role</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="icon"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="color" widget="color"/>
+                <field name="description"/>
+                <field name="step_count" string="Qadamlar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_bakery_role" model="ir.actions.act_window">
+        <field name="name">Rollar</field>
+        <field name="res_model">bakery.role</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Biznes model -->
+    <record id="view_bakery_canvas_list" model="ir.ui.view">
+        <field name="name">bakery.canvas.block.list</field>
+        <field name="model">bakery.canvas.block</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="key"/>
+                <field name="name"/>
+                <field name="content"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_bakery_canvas" model="ir.actions.act_window">
+        <field name="name">Biznes model</field>
+        <field name="res_model">bakery.canvas.block</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Lug'at -->
+    <record id="view_bakery_glossary_list" model="ir.ui.view">
+        <field name="name">bakery.glossary.list</field>
+        <field name="model">bakery.glossary</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="short"/>
+                <field name="definition"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_bakery_glossary" model="ir.actions.act_window">
+        <field name="name">Lug'at</field>
+        <field name="res_model">bakery.glossary</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

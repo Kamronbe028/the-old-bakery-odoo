@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bakery_cost_analysis_list" model="ir.ui.view">
+        <field name="name">product.template.bakery.cost.list</field>
+        <field name="model">product.template</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="bakery_margin_pct &lt; 30" decoration-success="bakery_margin_pct &gt;= 50">
+                <field name="name"/>
+                <field name="bakery_batch_qty" string="Partiya"/>
+                <field name="bakery_material_cost"/>
+                <field name="bakery_labor_cost"/>
+                <field name="bakery_unit_cost" class="fw-bold"/>
+                <field name="list_price" string="Narx (QQS bilan)"/>
+                <field name="bakery_price_excl"/>
+                <field name="bakery_margin"/>
+                <field name="bakery_margin_pct" widget="progressbar"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_bakery_cost_analysis" model="ir.actions.act_window">
+        <field name="name">Tannarx tahlili</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_bakery_cost_analysis_list"/>
+        <field name="domain">[('bom_ids', '!=', False), ('sale_ok', '=', True)]</field>
+        <field name="help" type="html">
+            <p>Retsepti (BoM) bor mahsulotlar: xomashyo + ish markazi vaqti = bir dona tannarxi.</p>
+        </field>
+    </record>
+</odoo>

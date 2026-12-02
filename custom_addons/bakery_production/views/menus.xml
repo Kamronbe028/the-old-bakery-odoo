@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bakery_production_root" name="Novvoyxona" parent="mrp.menu_mrp_root" sequence="2"/>
+    <menuitem id="menu_bakery_production_plan" name="Kunlik reja" parent="menu_bakery_production_root"
+              action="action_bakery_production_plan" sequence="10"/>
+    <menuitem id="menu_bakery_cost_analysis" name="Tannarx tahlili" parent="menu_bakery_production_root"
+              action="action_bakery_cost_analysis" sequence="20"/>
+    <menuitem id="menu_bakery_cost_simulation" name="Narx simulyatori" parent="menu_bakery_production_root"
+              action="action_bakery_cost_simulation" sequence="30"/>
+</odoo>

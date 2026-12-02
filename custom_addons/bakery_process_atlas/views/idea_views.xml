@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bakery_idea_kanban" model="ir.ui.view">
+        <field name="name">bakery.idea.kanban</field>
+        <field name="model">bakery.idea</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="true">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="process_id" class="text-muted"/>
+                        <footer>
+                            <field name="priority" widget="priority"/>
+                            <field name="impact" class="ms-2 badge text-bg-light"/>
+                            <field name="author_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_bakery_idea_list" model="ir.ui.view">
+        <field name="name">bakery.idea.list</field>
+        <field name="model">bakery.idea</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="priority" widget="priority"/>
+                <field name="name"/>
+                <field name="process_id"/>
+                <field name="impact"/>
+                <field name="expected_saving"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="author_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bakery_idea_form" model="ir.ui.view">
+        <field name="name">bakery.idea.form</field>
+        <field name="model">bakery.idea</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Masalan: Un qoplarini FEFO bo'yicha joylash"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="process_id"/>
+                            <field name="impact"/>
+                            <field name="priority" widget="priority"/>
+                        </group>
+                        <group>
+                            <field name="author_id"/>
+                            <field name="expected_saving"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Muammo nima? Qanday hal qilamiz?"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bakery_idea" model="ir.actions.act_window">
+        <field name="name">G'oyalar banki</field>
+        <field name="res_model">bakery.idea</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Birinchi g'oyani yozing</p>
+            <p>Novvoyxonada nimani yaxshilasa bo'ladi? Har bir xodim g'oya qo'sha oladi.</p>
+        </field>
+    </record>
+</odoo>

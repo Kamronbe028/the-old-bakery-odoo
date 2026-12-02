@@ -1,0 +1,268 @@
+// The Old Bakery: iliq "novvoyxona" palitrasi
+$ba-crust: #8b4513;
+$ba-crust-dark: #5c2e0e;
+$ba-dough: #fdf6ec;
+$ba-flour: #fffdf9;
+$ba-line: #eadbc8;
+$ba-ink: #3b2a1a;
+$ba-muted: #7a6a58;
+
+.o_bakery_atlas {
+    background: $ba-dough;
+    color: $ba-ink;
+    height: 100%;
+    overflow: auto;
+    font-size: 14px;
+
+    .ba-top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 12px 24px;
+        background: linear-gradient(90deg, $ba-crust-dark, $ba-crust);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(60, 30, 10, 0.25);
+    }
+    .ba-brand { display: flex; align-items: center; gap: 12px; min-width: 260px; }
+    .ba-logo {
+        width: 44px; height: 44px; border-radius: 50%;
+        display: grid; place-items: center; font-size: 24px;
+        background: rgba(255, 255, 255, 0.15);
+    }
+    .ba-company { font-family: Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+    .ba-tagline { font-size: 12px; opacity: 0.8; }
+    .ba-tabs { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+    .ba-tab {
+        border: 0; background: transparent; color: rgba(255, 255, 255, 0.85);
+        padding: 7px 12px; border-radius: 999px; font-weight: 500; white-space: nowrap;
+        &:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+        &.active { background: $ba-dough; color: $ba-crust-dark; }
+    }
+    .ba-refresh { border-radius: 50%; width: 36px; height: 36px; padding: 0; }
+
+    .ba-body { padding: 24px 28px 48px; max-width: 1600px; margin: 0 auto; }
+    .ba-h2 {
+        font-family: Georgia, serif; font-weight: 700; color: $ba-crust-dark; margin: 8px 0 6px;
+        small { font-family: inherit; font-size: 14px; color: $ba-muted; font-weight: 400; margin-left: 8px; }
+    }
+    .ba-lead { color: $ba-muted; max-width: 900px; }
+
+    .ba-role-chip {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        color: var(--c); background: color-mix(in srgb, var(--c) 12%, white);
+        border: 1px solid color-mix(in srgb, var(--c) 30%, white);
+    }
+    .ba-live-dot {
+        display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a;
+        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); margin-right: 4px;
+    }
+    .ba-tl-live { font-size: 13px; color: $ba-ink; margin-top: 6px; }
+
+    .ba-next {
+        margin-top: 28px; padding: 16px 20px; border-radius: 14px;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: $ba-flour; border: 1px dashed $ba-line; color: $ba-muted;
+        .btn-primary { background: $ba-crust; border-color: $ba-crust; }
+    }
+
+    // ---------- 1. G'oya ----------
+    .ba-hero {
+        display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch;
+        padding: 28px; border-radius: 18px; margin-bottom: 24px;
+        background: radial-gradient(circle at 15% 20%, #f7d9a8 0, #f3c98a 30%, #e6a85f 100%);
+        h1 { font-family: Georgia, serif; font-size: 40px; color: $ba-crust-dark; margin: 0 0 8px; }
+        p { font-size: 16px; color: #4a3320; max-width: 520px; }
+    }
+    .ba-mv { display: grid; gap: 12px; }
+    .ba-mv-card {
+        background: rgba(255, 253, 249, 0.85); border-radius: 12px; padding: 14px 16px;
+        .ba-mv-title { font-weight: 700; color: $ba-crust-dark; margin-bottom: 4px; }
+    }
+    .ba-canvas {
+        display: grid; gap: 10px;
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-areas:
+            "kp kp ka ka vp vp cr cr cs cs"
+            "kp kp kr kr vp vp ch ch cs cs"
+            "co co co co co rs rs rs rs rs";
+        .ba-cell {
+            background: $ba-flour; border: 1px solid $ba-line; border-radius: 12px; padding: 12px 14px;
+            min-height: 150px;
+            ul { padding-left: 18px; margin: 6px 0 0; }
+            li { margin-bottom: 3px; }
+        }
+        .ba-cell-title { font-weight: 700; color: $ba-crust-dark; }
+        .ba-kp { grid-area: kp; } .ba-ka { grid-area: ka; } .ba-kr { grid-area: kr; }
+        .ba-vp { grid-area: vp; background: #fff4e0; border-color: #f0c987; }
+        .ba-cr { grid-area: cr; } .ba-ch { grid-area: ch; } .ba-cs { grid-area: cs; }
+        .ba-co { grid-area: co; min-height: 110px; } .ba-rs { grid-area: rs; min-height: 110px; }
+    }
+
+    // ---------- 2. Yo'l xaritasi ----------
+    .ba-timeline { position: relative; margin: 20px 0 0 18px; padding-left: 34px; border-left: 3px solid $ba-line; }
+    .ba-tl-item { position: relative; margin-bottom: 16px; }
+    .ba-tl-dot {
+        position: absolute; left: -53px; top: 10px; width: 34px; height: 34px; border-radius: 50%;
+        color: #fff; font-weight: 700; display: grid; place-items: center; border: 3px solid $ba-dough;
+    }
+    .ba-tl-card {
+        background: $ba-flour; border: 1px solid $ba-line; border-radius: 12px; padding: 12px 16px; max-width: 900px;
+        p { margin: 6px 0 0; color: #4a3a2a; }
+    }
+    .ba-tl-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ba-tl-name { font-weight: 700; font-size: 15px; }
+
+    // ---------- 3. Qiymat zanjiri ----------
+    .ba-chain-support {
+        display: flex; gap: 14px; align-items: center; margin: 18px 0 10px; padding: 14px 16px;
+        background: #f1ece4; border-radius: 12px;
+    }
+    .ba-chain-label { font-weight: 700; color: $ba-muted; min-width: 200px; }
+    .ba-chain-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ba-chain-row { display: flex; align-items: stretch; }
+    .ba-chevron {
+        flex: 1; min-height: 210px; padding: 18px 30px 18px 34px; margin-right: -14px;
+        background: linear-gradient(180deg, #fbe7c8, #f5d3a0);
+        clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
+        display: flex; flex-direction: column; gap: 8px;
+        &:first-child { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); padding-left: 18px; }
+        &:nth-child(even) { background: linear-gradient(180deg, #f8dcb3, #efc387); }
+    }
+    .ba-chevron-title { font-weight: 700; color: $ba-crust-dark; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+    .ba-margin {
+        width: 110px; display: grid; place-items: center; text-align: center; font-weight: 700; color: #fff;
+        background: $ba-crust; clip-path: polygon(0 0, 100% 50%, 0 100%); padding-right: 30px; margin-left: 8px;
+    }
+    .ba-proc-pill {
+        border: 1px solid color-mix(in srgb, var(--c, #999) 40%, white);
+        border-left: 4px solid var(--c, #999);
+        background: #fff; color: $ba-ink; border-radius: 8px; padding: 6px 10px; text-align: left; font-weight: 600;
+        small { display: block; font-weight: 400; color: $ba-muted; font-size: 11px; }
+        &:hover { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); transform: translateY(-1px); }
+        &.static { border-left-color: #64748b; cursor: default; }
+    }
+    .ba-flow {
+        margin-top: 22px; text-align: center; font-size: 16px; padding: 14px; border-radius: 12px;
+        background: $ba-flour; border: 1px solid $ba-line;
+    }
+
+    // ---------- 4. Jarayonlar ----------
+    .ba-process { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+    .ba-proc-list { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 80px; }
+    .ba-proc-item {
+        display: flex; gap: 10px; align-items: center; text-align: left;
+        border: 1px solid $ba-line; border-left: 4px solid var(--c); background: $ba-flour;
+        border-radius: 10px; padding: 8px 10px; color: $ba-ink; font-weight: 600;
+        small { color: $ba-muted; font-weight: 400; }
+        &.active { background: color-mix(in srgb, var(--c) 14%, white); border-color: var(--c); }
+        &:hover { background: color-mix(in srgb, var(--c) 8%, white); }
+    }
+    .ba-proc-icon { font-size: 20px; }
+    .ba-proc-main { min-width: 0; }
+    .ba-proc-head {
+        display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-radius: 14px;
+        background: color-mix(in srgb, var(--c) 12%, white); border: 1px solid color-mix(in srgb, var(--c) 30%, white);
+        h2 { margin: 0; font-family: Georgia, serif; color: $ba-ink; font-size: 22px;
+             small { font-size: 14px; color: $ba-muted; font-family: inherit; } }
+        p { margin: 4px 0 0; color: #4a3a2a; }
+    }
+    .ba-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+    .ba-fact {
+        background: $ba-flour; border: 1px solid $ba-line; border-radius: 10px; padding: 10px 12px; font-size: 13px;
+        ul { padding-left: 16px; margin: 0; }
+    }
+    .ba-fact-t { font-weight: 700; color: $ba-crust-dark; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; }
+    .ba-diagram-wrap {
+        overflow-x: auto; background: #fff; border: 1px solid $ba-line; border-radius: 14px; padding: 0;
+    }
+    .ba-diagram {
+        display: block;
+        font-family: inherit;
+        .ba-lane { fill: #fffdf9; }
+        .ba-lane.odd { fill: #fbf5ec; }
+        .ba-lane-sep { stroke: $ba-line; stroke-width: 1; }
+        .ba-lane-label { font-size: 12.5px; font-weight: 600; fill: $ba-ink; }
+        .ba-edge { fill: none; stroke: #57534e; stroke-width: 1.6; }
+        .ba-edge-label-bg { fill: #fff7ed; stroke: #fdba74; }
+        .ba-edge-label { font-size: 11px; font-weight: 700; fill: #9a3412; }
+        .ba-node { cursor: pointer; }
+        .ba-shape { fill: #fff; stroke: #a8a29e; stroke-width: 1.5; transition: all 0.15s; }
+        .ba-node-start .ba-shape { fill: #ecfdf5; stroke: #16a34a; stroke-width: 2; }
+        .ba-node-end .ba-shape { fill: #fef2f2; stroke: #b91c1c; stroke-width: 3; }
+        .ba-node-decision .ba-shape { fill: #fffbeb; stroke: #d97706; stroke-width: 2; }
+        .ba-node:hover .ba-shape { stroke: $ba-crust; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15)); }
+        .ba-node.selected .ba-shape { stroke: $ba-crust; stroke-width: 3; fill: #fff1dc; }
+        .ba-node-text { font-size: 12.5px; fill: $ba-ink; font-weight: 500; pointer-events: none; }
+        .ba-badge { stroke: #fff; stroke-width: 2; }
+        .ba-badge-text { font-size: 12px; font-weight: 700; fill: #fff; pointer-events: none; }
+        .ba-link-ico { font-size: 12px; fill: $ba-muted; }
+    }
+    .ba-legend {
+        display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 8px; font-size: 12px; color: $ba-muted;
+        .ba-lg { display: inline-block; vertical-align: middle; margin-right: 4px; width: 22px; height: 14px; border: 1.5px solid #a8a29e; background: #fff; }
+        .ba-lg.pill { border-radius: 8px; border-color: #16a34a; background: #ecfdf5; }
+        .ba-lg.box { border-radius: 3px; }
+        .ba-lg.dia { width: 12px; height: 12px; transform: rotate(45deg); border-color: #d97706; background: #fffbeb; margin: 0 8px 0 4px; }
+        .ba-lg.badge { width: 14px; height: 14px; border-radius: 50%; border: 0; }
+    }
+    .ba-step-panel {
+        margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: $ba-flour;
+        border: 1px solid $ba-line; border-top: 4px solid var(--c); max-width: 760px;
+        h3 { margin: 0 0 6px; font-size: 18px; }
+        .btn-primary { background: $ba-crust; border-color: $ba-crust; }
+    }
+    .ba-step-panel-head { display: flex; justify-content: space-between; align-items: flex-start; }
+    .ba-step-type { font-size: 11px; text-transform: uppercase; color: $ba-muted; letter-spacing: 0.5px; }
+
+    // ---------- 5. Rollar ----------
+    .ba-matrix-wrap { overflow-x: auto; background: #fff; border: 1px solid $ba-line; border-radius: 14px; margin-top: 12px; }
+    .ba-matrix {
+        border-collapse: collapse; width: 100%;
+        th, td { border-bottom: 1px solid $ba-line; padding: 8px; }
+        th { background: $ba-flour; font-size: 12px; text-align: center; vertical-align: bottom; border-bottom: 3px solid var(--c, $ba-line); }
+        th:first-child { text-align: left; }
+    }
+    .ba-mx-proc { min-width: 92px; }
+    .ba-mx-role { min-width: 280px; }
+    .ba-mx-desc { font-size: 11.5px; color: $ba-muted; margin-top: 3px; }
+    .ba-mx-cell {
+        text-align: center; width: 92px;
+        &.on {
+            cursor: pointer;
+            span {
+                display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+                background: var(--c); color: #fff; font-weight: 700;
+            }
+            &:hover { background: color-mix(in srgb, var(--c) 10%, white); }
+        }
+    }
+    .ba-mx-total { text-align: center; font-weight: 700; color: $ba-crust-dark; }
+
+    // ---------- 6. Lug'at ----------
+    .ba-search { max-width: 420px; margin: 10px 0 16px; }
+    .ba-gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .ba-gl-card {
+        background: $ba-flour; border: 1px solid $ba-line; border-radius: 12px; padding: 12px 14px;
+        p { margin: 6px 0 0; color: #4a3a2a; font-size: 13px; }
+    }
+    .ba-gl-term { font-weight: 700; color: $ba-crust-dark; }
+    .ba-gl-short { font-size: 12px; color: $ba-muted; }
+    .ba-ideas-box {
+        margin-top: 24px; padding: 14px 18px; border-radius: 12px; background: #fff4e0; border: 1px solid #f0c987;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+        .ba-process { grid-template-columns: 1fr; }
+        .ba-proc-list { position: static; flex-direction: row; flex-wrap: wrap; }
+        .ba-facts { grid-template-columns: repeat(2, 1fr); }
+        .ba-hero { grid-template-columns: 1fr; }
+        .ba-chain-row { flex-direction: column; }
+        .ba-chevron { clip-path: none !important; margin: 0 0 8px; border-radius: 12px; }
+        .ba-margin { display: none; }
+    }
+}

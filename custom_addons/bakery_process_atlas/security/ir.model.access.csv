@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bakery_role_user,bakery.role user,model_bakery_role,base.group_user,1,0,0,0
+access_bakery_role_admin,bakery.role admin,model_bakery_role,base.group_system,1,1,1,1
+access_bakery_canvas_user,bakery.canvas.block user,model_bakery_canvas_block,base.group_user,1,0,0,0
+access_bakery_canvas_admin,bakery.canvas.block admin,model_bakery_canvas_block,base.group_system,1,1,1,1
+access_bakery_process_user,bakery.process user,model_bakery_process,base.group_user,1,0,0,0
+access_bakery_process_admin,bakery.process admin,model_bakery_process,base.group_system,1,1,1,1
+access_bakery_step_user,bakery.process.step user,model_bakery_process_step,base.group_user,1,0,0,0
+access_bakery_step_admin,bakery.process.step admin,model_bakery_process_step,base.group_system,1,1,1,1
+access_bakery_glossary_user,bakery.glossary user,model_bakery_glossary,base.group_user,1,0,0,0
+access_bakery_glossary_admin,bakery.glossary admin,model_bakery_glossary,base.group_system,1,1,1,1
+access_bakery_idea_user,bakery.idea user,model_bakery_idea,base.group_user,1,1,1,0
+access_bakery_idea_admin,bakery.idea admin,model_bakery_idea,base.group_system,1,1,1,1

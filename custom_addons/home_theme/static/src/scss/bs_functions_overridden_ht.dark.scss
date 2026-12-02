@@ -1,0 +1,16 @@
+// ============================================================
+//  Enterprise-copy DARK: inverted Bootstrap color functions.
+//  tint-color now darkens and shade-color now lightens, so every
+//  derived value (button hovers, *-bg-subtle, *-text-emphasis,
+//  color scales) flips to dark-appropriate results for free.
+//  MUST load after bootstrap/_functions.scss and before any
+//  bootstrap_overridden / _variables (see manifest directives).
+// ============================================================
+
+@function tint-color($color, $weight) {
+    @return mix(#000, $color, $weight);
+}
+
+@function shade-color($color, $weight) {
+    @return mix(#FFF, $color, $weight);
+}

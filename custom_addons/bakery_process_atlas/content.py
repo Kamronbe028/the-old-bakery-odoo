@@ -1,0 +1,418 @@
+"""The Old Bakery uchun boshlang'ich kontent: rollar, biznes g'oya, jarayonlar, lug'at.
+
+Bu ma'lumotlar modul o'rnatilganda bazaga yoziladi. Keyin hammasini Odoo
+interfeysidan (Jarayonlar → Sozlamalar) kodsiz tahrirlash mumkin.
+
+Qadam maydonlari:
+    key     – jarayon ichidagi ichki nom (strelkalar uchun)
+    type    – start | task | decision | end | subprocess
+    col     – diagrammadagi ustun (chapdan o'ngga)
+    next    – keyingi qadamlar kalitlari
+    label   – shu qadamga kiruvchi strelka yozuvi (masalan "Ha" / "Yo'q")
+    model / domain – jonli hisoblagich uchun (modul o'rnatilmagan bo'lsa ko'rsatilmaydi)
+    action  – ochiladigan Odoo amali (xml id), bo'lmasa model+domain ochiladi
+"""
+
+ROLES = [
+    # code, nom, belgi, rang, tavsif
+    ("direktor", "Direktor (asoschi)", "🎩", "#7c3aed",
+     "Strategiya, investitsiya, yirik B2B shartnomalar va yakuniy qarorlar."),
+    ("mijoz", "Mijoz", "👤", "#64748b",
+     "Do'kon xaridori yoki B2B mijoz (kafe, supermarket, restoran)."),
+    ("sotuv", "Sotuv menejeri", "💼", "#2563eb",
+     "B2B mijozlar bilan ishlaydi: taklif, buyurtma, shartnoma, narx."),
+    ("kassir", "Kassir / sotuvchi", "🧾", "#0891b2",
+     "Do'konda POS kassada savdo qiladi, kassani ochadi va yopadi."),
+    ("rahbar", "Bosh novvoy (ishlab chiqarish rahbari)", "🧑‍🍳", "#c2410c",
+     "Kunlik ishlab chiqarish rejasi, retseptlar sifati, smenani boshqarish."),
+    ("novvoy", "Novvoy", "🥖", "#d97706",
+     "Xamir qoradi, tindiradi, shakl beradi, pishiradi."),
+    ("ombor", "Omborchi", "📦", "#059669",
+     "Xomashyoni qabul qiladi, lot va muddatni nazorat qiladi, jo'natadi."),
+    ("xarid", "Xarid menejeri", "🛒", "#4f46e5",
+     "Un, shakar, sariyog' va qadoq xaridi; yetkazib beruvchilar bilan ishlash."),
+    ("taminotchi", "Yetkazib beruvchi", "🌾", "#65a30d",
+     "Tashqi kompaniya: tegirmon, sut zavodi, qadoq ishlab chiqaruvchi."),
+    ("haydovchi", "Haydovchi-ekspeditor", "🚐", "#0d9488",
+     "Tayyor mahsulotni B2B mijozlarga ertalab yetkazib beradi."),
+    ("buxgalter", "Buxgalter", "📊", "#475569",
+     "Hisob-fakturalar, to'lovlar, kassa va soliq hisoboti."),
+    ("hr", "HR menejer", "🤝", "#db2777",
+     "Xodim yollash, smena jadvali, sanitariya o'qitish, baholash."),
+]
+
+CANVAS = [
+    # key, sarlavha, matn (har qator alohida punkt)
+    ("mission", "Missiya",
+     "Har bir oilaning dasturxoniga eski retseptlar asosida pishirilgan, "
+     "kimyoviy qo'shimchalarsiz, issiq va tabiiy non yetkazish."),
+    ("vision", "Vizyon",
+     "2030-yilgacha Toshkentdagi eng ishonchli hunarmand novvoyxona tarmog'i: "
+     "5 ta filial va 200+ B2B hamkor."),
+    ("customer_segments", "Mijoz segmentlari",
+     "Atrofdagi oilalar (kundalik non)\n"
+     "Kafe va qahvaxonalar (kruassan, bulochka)\n"
+     "Supermarketlar (qadoqlangan non)\n"
+     "Restoran va to'yxonalar (katta buyurtma)\n"
+     "Onlayn buyurtmachilar (tort, maxsus buyurtma)"),
+    ("value_propositions", "Qiymat taklifi",
+     "100 yillik eski retseptlar, tabiiy xamirturush\n"
+     "Har kuni ertalab 06:00 da yangi uzilgan non\n"
+     "Har bir mahsulotda lot va yaroqlilik muddati\n"
+     "B2B mijozlarga 07:30 gacha kafolatlangan yetkazish"),
+    ("channels", "Kanallar",
+     "O'z do'koni (POS kassa)\n"
+     "B2B yetkazib berish (o'z mashinalari)\n"
+     "Veb-sayt orqali onlayn buyurtma\n"
+     "Instagram va Telegram"),
+    ("customer_relationships", "Mijoz bilan munosabat",
+     "Doimiy mijozlar uchun bonus karta\n"
+     "B2B hamkorga shaxsiy menejer\n"
+     "Yangi mahsulotni tatib ko'rish kunlari"),
+    ("revenue_streams", "Daromad manbalari",
+     "Do'kondagi chakana savdo (~45%)\n"
+     "B2B ulgurji savdo (~40%)\n"
+     "Tort va maxsus buyurtmalar (~15%)"),
+    ("key_resources", "Asosiy resurslar",
+     "Retseptlar kitobi (BoM)\n"
+     "Tandir, pech, xamir qorgich, tindirish shkafi\n"
+     "Tajribali novvoylar jamoasi\n"
+     "Odoo ERP tizimi"),
+    ("key_activities", "Asosiy faoliyat",
+     "Tungi smenada ishlab chiqarish (03:00–07:00)\n"
+     "Xomashyo xaridi va sifat nazorati\n"
+     "Yetkazib berish logistikasi\n"
+     "Yangi retseptlar ishlab chiqish"),
+    ("key_partners", "Asosiy hamkorlar",
+     "Un tegirmoni (asosiy yetkazib beruvchi)\n"
+     "Sut va sariyog' zavodi\n"
+     "Qadoq ishlab chiqaruvchi\n"
+     "Uskuna servis kompaniyasi"),
+    ("cost_structure", "Xarajatlar tuzilmasi",
+     "Xomashyo (~40%)\n"
+     "Ish haqi (~25%)\n"
+     "Ijara va kommunal, ayniqsa gaz va elektr (~15%)\n"
+     "Logistika (~8%)\n"
+     "Marketing va boshqa (~12%)"),
+]
+
+PROCESSES = [
+    {
+        "code": "JOURNEY", "name": "G'oyadan ochilishgacha", "subtitle": "Idea-to-Launch",
+        "chain_stage": "journey", "icon": "💡", "color": "#7c3aed",
+        "summary": "The Old Bakery qanday paydo bo'ldi: bitta g'oyadan ishlayotgan kompaniyagacha bo'lgan yo'l.",
+        "objective": "Biznesni bosqichma-bosqich, xatarlarni kamaytirib ishga tushirish.",
+        "trigger": "Asoschida g'oya paydo bo'ladi.",
+        "outcome": "Ishlayotgan, Odoo'da boshqariladigan novvoyxona.",
+        "kpis": "Ochilishgacha bo'lgan muddat\nBoshlang'ich investitsiya\nBirinchi oydagi savdo",
+        "steps": [
+            dict(key="idea", name="G'oya", role="direktor", type="start", col=0, next=["research"],
+                 desc="Buvimning eski retseptlari bilan, kimyoviy qo'shimchalarsiz non pishirish. "
+                      "Shaharda tabiiy non kam, talab esa o'sib bormoqda."),
+            dict(key="research", name="Bozor tadqiqoti", role="direktor", type="task", col=1, next=["plan"],
+                 desc="Raqobatchilar, narxlar, mahalla aholisi soni, kafelar bilan suhbat. "
+                      "Natija: kuniga 1500+ dona non sotish imkoniyati."),
+            dict(key="plan", name="Biznes reja va moliya", role="direktor", type="task", col=2, next=["legal"],
+                 desc="Investitsiya, oylik xarajatlar, o'zini oqlash muddati (taxminan 18 oy)."),
+            dict(key="legal", name="Ro'yxatdan o'tish va ruxsatnomalar", role="direktor", type="task", col=3,
+                 next=["place"],
+                 desc="MChJ ochish, sanitariya-epidemiologiya xulosasi, yong'in xavfsizligi."),
+            dict(key="place", name="Joy va uskunalar", role="direktor", type="task", col=4, next=["recipes"],
+                 model="mrp.workcenter", domain="[]", kpi="ish markazi",
+                 desc="Tandir, konveksion pech, xamir qorgich, tindirish shkafi, sovutgich."),
+            dict(key="recipes", name="Retseptlarni standartlash", role="rahbar", type="task", col=5,
+                 next=["team"], model="mrp.bom", domain="[]", kpi="retsept (BoM)",
+                 desc="Har bir mahsulot uchun aniq retsept: necha gramm un, suv, tuz. "
+                      "Bular Odoo'da Bill of Materials (BoM) bo'lib saqlanadi."),
+            dict(key="team", name="Jamoa yig'ish", role="hr", type="task", col=6, next=["erp"],
+                 model="hr.employee", domain="[]", kpi="xodim",
+                 desc="Bosh novvoy, novvoylar, kassir, omborchi, haydovchi."),
+            dict(key="erp", name="Odoo ERP joriy qilish", role="direktor", type="task", col=7, next=["open"],
+                 desc="Ombor, ishlab chiqarish, savdo, kassa va buxgalteriya bitta tizimda."),
+            dict(key="open", name="Ochilish kuni", role="kassir", type="task", col=8, next=["grow"],
+                 model="pos.order", domain="[]", kpi="kassa cheki",
+                 desc="Do'kon ochiladi, POS kassa ishga tushadi."),
+            dict(key="grow", name="O'sish: B2B, onlayn, filiallar", role="sotuv", type="end", col=9,
+                 model="crm.lead", domain="[]", kpi="lid",
+                 desc="Kafe va supermarketlar bilan shartnoma, veb-sayt, ikkinchi filial."),
+        ],
+    },
+    {
+        "code": "P2P", "name": "Xomashyo xaridi", "subtitle": "Procure-to-Pay",
+        "chain_stage": "inbound", "icon": "🌾", "color": "#65a30d",
+        "summary": "Un, shakar, sariyog' va qadoqni o'z vaqtida, sifatli va arzon sotib olish.",
+        "objective": "Ombor hech qachon bo'sh qolmasin, lekin ortiqcha xomashyo ham buzilmasin.",
+        "trigger": "Xomashyo qoldig'i minimal darajadan tushdi.",
+        "outcome": "Xomashyo omborda, yetkazib beruvchiga to'langan.",
+        "kpis": "Yetkazib berish o'z vaqtida (%)\nXomashyo qaytarish ulushi (%)\nUn tannarxi (so'm/kg)",
+        "steps": [
+            dict(key="low", name="Qoldiq minimaldan tushdi", role="ombor", type="start", col=0, next=["rfq"],
+                 model="stock.warehouse.orderpoint", domain="[('qty_to_order', '>', 0)]",
+                 kpi="to'ldirish kerak", action="stock.action_orderpoint",
+                 desc="Odoo har bir xomashyo uchun min/max qoidaga qarab nima tugayotganini ko'rsatadi."),
+            dict(key="rfq", name="Narx so'rovi (RFQ)", role="xarid", type="task", col=1, next=["quote"],
+                 model="purchase.order", domain="[('state', 'in', ['draft', 'sent'])]", kpi="ochiq so'rov",
+                 desc="2–3 ta yetkazib beruvchiga narx so'rovi yuboriladi."),
+            dict(key="quote", name="Narx va muddat taklifi", role="taminotchi", type="task", col=2, next=["po"],
+                 desc="Yetkazib beruvchi narx, minimal hajm va yetkazish kunini bildiradi."),
+            dict(key="po", name="Xarid buyurtmasini tasdiqlash", role="xarid", type="task", col=3,
+                 next=["receive"],
+                 model="purchase.order", domain="[('state', '=', 'purchase')]", kpi="tasdiqlangan",
+                 desc="Eng yaxshi taklif tanlanadi, buyurtma tasdiqlanadi."),
+            dict(key="receive", name="Qabul va sifat nazorati", role="ombor", type="decision", col=4,
+                 next=["stock", "return"],
+                 model="stock.picking",
+                 domain="[('picking_type_code', '=', 'incoming'), ('state', 'not in', ['done', 'cancel'])]",
+                 kpi="kutilayotgan qabul",
+                 desc="Un namligi, qadoq butunligi, sut mahsulotlari harorati tekshiriladi. Sifat mosmi?"),
+            dict(key="stock", name="Lot va muddat bilan omborga", role="ombor", type="task", col=5,
+                 next=["bill"], label="Ha",
+                 model="stock.lot", domain="[]", kpi="lot",
+                 desc="Har bir partiyaga lot raqami va yaroqlilik muddati beriladi (FEFO)."),
+            dict(key="return", name="Yetkazib beruvchiga qaytarish", role="ombor", type="end", col=5,
+                 label="Yo'q",
+                 desc="Sifatsiz xomashyo qaytariladi, yetkazib beruvchi reytingi pasayadi."),
+            dict(key="bill", name="Yetkazib beruvchi hisobi", role="buxgalter", type="task", col=6, next=["pay"],
+                 model="account.move", domain="[('move_type', '=', 'in_invoice'), ('state', '=', 'draft')]",
+                 kpi="qoralama hisob",
+                 desc="Hisob-faktura xarid buyurtmasi va qabul bilan solishtiriladi (3-way match)."),
+            dict(key="pay", name="To'lov", role="buxgalter", type="end", col=7,
+                 model="account.move",
+                 domain="[('move_type', '=', 'in_invoice'), ('state', '=', 'posted'), "
+                        "('payment_state', 'in', ['not_paid', 'partial'])]",
+                 kpi="to'lanmagan",
+                 desc="Shartnoma muddatida bank orqali to'lanadi."),
+        ],
+    },
+    {
+        "code": "PLAN2PROD", "name": "Kunlik ishlab chiqarish", "subtitle": "Plan-to-Produce",
+        "chain_stage": "operations", "icon": "🔥", "color": "#c2410c",
+        "summary": "Tungi smenada xamirdan issiq nongacha: reja, xomashyo, pishirish, qadoqlash.",
+        "objective": "Ertalab 06:00 gacha hamma buyurtma tayyor, chiqindi 3% dan kam.",
+        "trigger": "Kechki 20:00: ertangi kun rejasi tuziladi.",
+        "outcome": "Tayyor mahsulot lot va muddat bilan omborda.",
+        "kpis": "Rejaning bajarilishi (%)\nBrak ulushi (%)\nBir dona non tannarxi (so'm)",
+        "steps": [
+            dict(key="demand", name="Talabni yig'ish", role="rahbar", type="start", col=0, next=["mo"],
+                 model="sale.order", domain="[('state', '=', 'sale'), ('delivery_status', '!=', 'full')]",
+                 kpi="jo'natilmagan buyurtma",
+                 desc="B2B buyurtmalar + o'tgan haftaning shu kunidagi do'kon savdosi = ertangi reja."),
+            dict(key="mo", name="Ishlab chiqarish buyurtmasi (MO)", role="rahbar", type="task", col=1,
+                 next=["pick"],
+                 model="mrp.production", domain="[('state', 'in', ['draft', 'confirmed'])]", kpi="rejada",
+                 desc="Har bir mahsulot uchun MO yaratiladi. Odoo retsept (BoM) bo'yicha "
+                      "qancha un, suv, tuz kerakligini o'zi hisoblaydi."),
+            dict(key="pick", name="Xomashyoni sexga chiqarish", role="ombor", type="task", col=2, next=["mix"],
+                 desc="Omborchi FEFO bo'yicha (muddati oldin tugaydigani birinchi) xomashyo beradi."),
+            dict(key="mix", name="Xamir qorish", role="novvoy", type="task", col=3, next=["proof"],
+                 model="mrp.production", domain="[('state', '=', 'progress')]", kpi="jarayonda",
+                 desc="Xamir qorgichda 12–15 daqiqa. Xamir harorati 24–26 °C."),
+            dict(key="proof", name="Tindirish", role="novvoy", type="task", col=4, next=["shape"],
+                 desc="Tindirish shkafida 35 °C, 75% namlikda 40–60 daqiqa."),
+            dict(key="shape", name="Shakl berish", role="novvoy", type="task", col=5, next=["bake"],
+                 desc="Xamir bo'laklarga bo'linadi, tortiladi, shakl beriladi."),
+            dict(key="bake", name="Pishirish", role="novvoy", type="task", col=6, next=["qc"],
+                 desc="Tandirda 260 °C (patir, obi non) yoki pechda 220 °C (baton, kruassan)."),
+            dict(key="qc", name="Sifat tekshiruvi", role="rahbar", type="decision", col=7, next=["pack", "scrap"],
+                 desc="Rang, hajm, vazn tekshiriladi. Mahsulot standartga mosmi?"),
+            dict(key="pack", name="Sovutish va qadoqlash", role="novvoy", type="task", col=8, next=["done"],
+                 label="Ha", desc="30 daqiqa sovutiladi, qadoqlanadi, yorliq yopishtiriladi."),
+            dict(key="scrap", name="Brakka chiqarish", role="rahbar", type="end", col=8, label="Yo'q",
+                 model="stock.scrap", domain="[]", kpi="brak yozuvi",
+                 desc="Brak Odoo'da Scrap orqali yoziladi, sababi ko'rsatiladi."),
+            dict(key="done", name="Tayyor mahsulot omborga", role="ombor", type="end", col=9,
+                 model="mrp.production", domain="[('state', '=', 'done')]", kpi="bajarilgan",
+                 desc="MO yopiladi. Tayyor mahsulot lot va yaroqlilik muddati bilan omborga kiradi."),
+        ],
+    },
+    {
+        "code": "O2C", "name": "B2B buyurtmadan to'lovgacha", "subtitle": "Order-to-Cash",
+        "chain_stage": "outbound", "icon": "🚐", "color": "#2563eb",
+        "summary": "Kafe va supermarketlardan buyurtma olish, yetkazish va pulni undirish.",
+        "objective": "Buyurtma 07:30 gacha yetkazilsin, debitorlik 15 kundan oshmasin.",
+        "trigger": "B2B mijoz kechki 18:00 gacha ertangi buyurtmasini beradi.",
+        "outcome": "Mahsulot yetkazilgan, pul hisobda.",
+        "kpis": "O'z vaqtida yetkazish (%)\nO'rtacha buyurtma summasi\nDebitorlik muddati (kun)",
+        "steps": [
+            dict(key="order", name="Mijoz buyurtma beradi", role="mijoz", type="start", col=0, next=["quote"],
+                 desc="Telefon, Telegram yoki veb-sayt orqali."),
+            dict(key="quote", name="Taklif (kotirovka)", role="sotuv", type="task", col=1, next=["confirm"],
+                 model="sale.order", domain="[('state', 'in', ['draft', 'sent'])]", kpi="taklif",
+                 desc="Mijozning narxlar ro'yxati (pricelist) bo'yicha taklif tayyorlanadi."),
+            dict(key="confirm", name="Buyurtmani tasdiqlash", role="sotuv", type="task", col=2, next=["prepare"],
+                 model="sale.order", domain="[('state', '=', 'sale')]", kpi="tasdiqlangan",
+                 desc="Tasdiqlangan buyurtma avtomatik ishlab chiqarish rejasiga tushadi."),
+            dict(key="prepare", name="Yig'ish va jo'natish", role="ombor", type="task", col=3, next=["deliver"],
+                 model="stock.picking",
+                 domain="[('picking_type_code', '=', 'outgoing'), ('state', 'not in', ['done', 'cancel'])]",
+                 kpi="jo'natish kutilmoqda",
+                 desc="05:30–06:30: marshrut bo'yicha qutilar yig'iladi."),
+            dict(key="deliver", name="Yetkazib berish", role="haydovchi", type="task", col=4, next=["invoice"],
+                 desc="Haydovchi mijozdan imzo oladi, qaytgan mahsulotni qayd etadi."),
+            dict(key="invoice", name="Hisob-faktura", role="buxgalter", type="task", col=5, next=["paid"],
+                 model="account.move", domain="[('move_type', '=', 'out_invoice'), ('state', '=', 'draft')]",
+                 kpi="qoralama faktura",
+                 desc="Yetkazilgan miqdor bo'yicha faktura chiqariladi."),
+            dict(key="paid", name="To'lovni qabul qilish", role="buxgalter", type="end", col=6,
+                 model="account.move",
+                 domain="[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), "
+                        "('payment_state', 'in', ['not_paid', 'partial'])]",
+                 kpi="to'lanmagan faktura",
+                 desc="Bank ko'chirmasi bilan solishtiriladi, qarzdorlarga eslatma yuboriladi."),
+        ],
+    },
+    {
+        "code": "LEAD", "name": "Yangi B2B mijoz jalb qilish", "subtitle": "Lead-to-Customer",
+        "chain_stage": "marketing", "icon": "🎯", "color": "#9333ea",
+        "summary": "Kafe yoki supermarketni doimiy hamkorga aylantirish.",
+        "objective": "Har oy kamida 5 ta yangi B2B hamkor.",
+        "trigger": "Yangi kafe ochildi yoki so'rov keldi.",
+        "outcome": "Shartnoma imzolangan, mijozga narxlar ro'yxati biriktirilgan.",
+        "kpis": "Lid → mijoz konversiyasi (%)\nYangi hamkorlar soni / oy",
+        "steps": [
+            dict(key="lead", name="Lid paydo bo'ladi", role="sotuv", type="start", col=0, next=["meet"],
+                 model="crm.lead", domain="[('type', '=', 'lead')]", kpi="lid",
+                 action="crm.crm_lead_action_pipeline",
+                 desc="Instagram so'rovi, tavsiya yoki menejerning o'zi topgan kafe."),
+            dict(key="meet", name="Uchrashuv", role="sotuv", type="task", col=1, next=["tasting"],
+                 model="crm.lead", domain="[('type', '=', 'opportunity')]", kpi="imkoniyat",
+                 desc="Ehtiyoj aniqlanadi: qaysi mahsulot, qancha, qachon."),
+            dict(key="tasting", name="Tatib ko'rish (namuna)", role="rahbar", type="task", col=2, next=["deal"],
+                 desc="Mijozga bepul namuna to'plami olib boriladi."),
+            dict(key="deal", name="Kelishuv bo'ldimi?", role="sotuv", type="decision", col=3,
+                 next=["contract", "lost"],
+                 desc="Narx va yetkazish shartlari muhokama qilinadi."),
+            dict(key="contract", name="Shartnoma va narxlar ro'yxati", role="direktor", type="end", col=4,
+                 label="Ha", model="product.pricelist", domain="[]", kpi="narxlar ro'yxati",
+                 desc="Mijozga maxsus pricelist biriktiriladi. Endi u Order-to-Cash jarayoniga o'tadi."),
+            dict(key="lost", name="Yo'qotilgan (sababi bilan)", role="sotuv", type="end", col=4, label="Yo'q",
+                 desc="Sabab yoziladi: narx, sifat yoki raqobatchi. 3 oydan keyin qayta urinish."),
+        ],
+    },
+    {
+        "code": "POS", "name": "Do'kondagi savdo", "subtitle": "Retail / Point of Sale",
+        "chain_stage": "marketing", "icon": "🧾", "color": "#0891b2",
+        "summary": "Do'konda kassani ochishdan yopishgacha bo'lgan kun.",
+        "objective": "Navbat 3 daqiqadan oshmasin, kassa farqi nolga teng bo'lsin.",
+        "trigger": "Do'kon 06:30 da ochiladi.",
+        "outcome": "Savdo buxgalteriyaga tushgan, qolgan mahsulot hisoblangan.",
+        "kpis": "Kunlik savdo (so'm)\nO'rtacha chek\nCheklar soni",
+        "steps": [
+            dict(key="open", name="Kassa sessiyasini ochish", role="kassir", type="start", col=0, next=["sell"],
+                 model="pos.session", domain="[('state', '=', 'opened')]", kpi="ochiq sessiya",
+                 action="point_of_sale.action_pos_config_kanban",
+                 desc="Kassir boshlang'ich naqd pulni sanab, sessiyani ochadi."),
+            dict(key="sell", name="Savdo", role="kassir", type="task", col=1, next=["pay"],
+                 model="pos.order", domain="[]", kpi="chek",
+                 desc="Mahsulot ekrandan yoki shtrix-kod orqali tanlanadi."),
+            dict(key="pay", name="To'lov: naqd / karta / QR", role="mijoz", type="task", col=2, next=["close"],
+                 desc="Humo, Uzcard, Click, Payme yoki naqd."),
+            dict(key="close", name="Sessiyani yopish", role="kassir", type="task", col=3, next=["post"],
+                 desc="Kassadagi pul sanaladi, farq bo'lsa izoh yoziladi."),
+            dict(key="post", name="Buxgalteriyaga o'tkazish", role="buxgalter", type="end", col=4,
+                 desc="Kunlik savdo avtomatik buxgalteriya yozuviga aylanadi."),
+        ],
+    },
+    {
+        "code": "WASTE", "name": "Qolgan mahsulot va chiqindi", "subtitle": "Waste & Returns",
+        "chain_stage": "service", "icon": "♻️", "color": "#16a34a",
+        "summary": "Kun oxirida sotilmay qolgan non bilan nima qilinadi.",
+        "objective": "Chiqindi 3% dan kam; ortiqcha non isrof bo'lmaydi.",
+        "trigger": "Do'kon yopilishi, 20:00.",
+        "outcome": "Har bir qolgan mahsulot uchun qaror qabul qilingan va qayd etilgan.",
+        "kpis": "Chiqindi ulushi (%)\nEhson qilingan non (dona)\nChegirmadagi savdo (so'm)",
+        "steps": [
+            dict(key="count", name="Qoldiqni sanash", role="ombor", type="start", col=0, next=["check"],
+                 desc="Har bir mahsulot bo'yicha qancha qolgani kiritiladi."),
+            dict(key="check", name="Ertaga sotsa bo'ladimi?", role="rahbar", type="decision", col=1,
+                 next=["discount", "donate", "scrap"],
+                 desc="Yaroqlilik muddati va ko'rinishiga qarab qaror qilinadi."),
+            dict(key="discount", name="Ertalab -30% chegirma", role="kassir", type="task", col=2,
+                 next=["analyse"], label="Ha",
+                 desc="\"Kechagi non\" javonida chegirma bilan sotiladi."),
+            dict(key="donate", name="Ehson (mehribonlik uyi)", role="direktor", type="task", col=2,
+                 next=["analyse"], label="Qisman",
+                 desc="Sifatli, lekin sotib bo'lmaydigan non xayriyaga beriladi."),
+            dict(key="scrap", name="Brak / chiqindi", role="ombor", type="task", col=2, next=["analyse"],
+                 label="Yo'q",
+                 model="stock.scrap", domain="[]", kpi="brak yozuvi",
+                 desc="Odoo'da Scrap yozuvi, sababi bilan."),
+            dict(key="analyse", name="Rejani tuzatish", role="rahbar", type="end", col=3,
+                 desc="Qaysi mahsulot ko'p qolayotgan bo'lsa, ertangi rejada kamaytiriladi."),
+        ],
+    },
+    {
+        "code": "H2R", "name": "Xodim: yollashdan ketishgacha", "subtitle": "Hire-to-Retire",
+        "chain_stage": "support", "icon": "🤝", "color": "#db2777",
+        "summary": "Novvoyxonaga yangi xodimni olish, o'qitish va boshqarish.",
+        "objective": "Malakali jamoa, xodimlar almashinuvi yiliga 15% dan kam.",
+        "trigger": "Bo'sh lavozim paydo bo'ldi.",
+        "outcome": "Xodim o'qitilgan, smenaga qo'yilgan va baholanadi.",
+        "kpis": "Lavozimni to'ldirish muddati (kun)\nXodimlar almashinuvi (%)",
+        "steps": [
+            dict(key="job", name="Vakansiya", role="hr", type="start", col=0, next=["hire"],
+                 model="hr.job", domain="[]", kpi="lavozim",
+                 desc="Lavozim tavsifi: novvoy, kassir, haydovchi."),
+            dict(key="hire", name="Ishga qabul", role="hr", type="task", col=1, next=["sanitary"],
+                 model="hr.employee", domain="[]", kpi="xodim",
+                 desc="Suhbat, sinov smenasi, shartnoma. Xodim kartochkasi ochiladi."),
+            dict(key="sanitary", name="Tibbiy ko'rik va sanitariya o'qitish", role="hr", type="task", col=2,
+                 next=["shift"], desc="Sanitariya daftarchasi majburiy. Gigiyena qoidalari."),
+            dict(key="shift", name="Smena jadvali", role="rahbar", type="task", col=3, next=["review"],
+                 desc="Tungi smena 03:00–11:00, kunduzgi 11:00–19:00."),
+            dict(key="review", name="Baholash", role="rahbar", type="task", col=4, next=["exit"],
+                 desc="Har chorakda: sifat, intizom, brak ulushi."),
+            dict(key="exit", name="Ishdan ketish", role="hr", type="end", col=5,
+                 desc="Hisob-kitob, chiqish suhbati (nega ketyapti?)."),
+        ],
+    },
+    {
+        "code": "R2R", "name": "Oylik moliyaviy yopish", "subtitle": "Record-to-Report",
+        "chain_stage": "support", "icon": "📊", "color": "#475569",
+        "summary": "Oy oxirida foyda va zararni aniq bilish.",
+        "objective": "Har oyning 5-sanasigacha hisobot tayyor.",
+        "trigger": "Oy tugadi.",
+        "outcome": "Foyda/zarar, balans va tannarx hisoboti direktorda.",
+        "kpis": "Yalpi marja (%)\nSof foyda (so'm)\nHisobot kechikishi (kun)",
+        "steps": [
+            dict(key="reconcile", name="Bank va kassa solishtirish", role="buxgalter", type="start", col=0,
+                 next=["inventory"], desc="Barcha to'lovlar bank ko'chirmasi bilan moslanadi."),
+            dict(key="inventory", name="Ombor inventarizatsiyasi", role="ombor", type="task", col=1,
+                 next=["cost"], desc="Xomashyo va tayyor mahsulot qoldig'i haqiqiy sanaladi."),
+            dict(key="cost", name="Tannarx tahlili", role="buxgalter", type="task", col=2, next=["report"],
+                 desc="Har bir mahsulot tannarxi: xomashyo + ish haqi + gaz/elektr."),
+            dict(key="report", name="Direktorga hisobot", role="direktor", type="end", col=3,
+                 desc="Foyda/zarar, qaysi mahsulot eng foydali, keyingi oy rejasi."),
+        ],
+    },
+]
+
+GLOSSARY = [
+    ("BoM (Bill of Materials)", "Retsept",
+     "Mahsulot nimadan va qancha miqdorda tayyorlanishi. Masalan, 1 baton: 300 g un, 6 g tuz, "
+     "4 g xamirturush, 180 ml suv."),
+    ("MO (Manufacturing Order)", "Ishlab chiqarish buyurtmasi",
+     "\"Ertaga 500 ta baton pishirilsin\" degan topshiriq. Odoo BoM bo'yicha xomashyoni o'zi hisoblaydi."),
+    ("Ish markazi (Work Center)", "Uskuna / ish joyi",
+     "Tandir, pech, xamir qorgich: ishlab chiqarish bosqichi bajariladigan joy."),
+    ("Lot", "Partiya raqami",
+     "Bir vaqtda kelgan yoki pishirilgan mahsulot guruhi. Muammo bo'lsa, qaysi partiya ekanini topish oson."),
+    ("FEFO", "First Expired, First Out",
+     "Yaroqlilik muddati oldin tugaydigani birinchi ishlatiladi."),
+    ("RFQ", "Narx so'rovi",
+     "Yetkazib beruvchiga \"qanchaga berasiz?\" deb yuboriladigan hujjat. Tasdiqlangach xarid buyurtmasiga aylanadi."),
+    ("Orderpoint (min/max)", "To'ldirish qoidasi",
+     "Masalan, un 200 kg dan kam bo'lsa, 1000 kg gacha xarid qilinsin."),
+    ("POS", "Point of Sale",
+     "Do'kondagi kassa dasturi."),
+    ("Pricelist", "Narxlar ro'yxati",
+     "Mijozga qarab narx: chakana, kafe uchun, supermarket uchun."),
+    ("Scrap", "Brak / chiqindi",
+     "Yaroqsiz mahsulotni ombordan chiqarish va sababini yozish."),
+    ("3-way match", "Uch tomonlama solishtirish",
+     "Xarid buyurtmasi, qabul qilingan miqdor va hisob-faktura bir-biriga mosligini tekshirish."),
+    ("Swimlane", "Yo'lak diagrammasi",
+     "Jarayon diagrammasida har bir rol alohida qatorda: kim nimani bajarishi aniq ko'rinadi."),
+    ("Value chain", "Qiymat zanjiri",
+     "Kompaniya xomashyoni mijoz uchun qiymatga aylantiradigan faoliyatlar ketma-ketligi (M. Porter)."),
+]

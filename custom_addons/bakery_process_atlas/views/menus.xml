@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_atlas_root" name="Jarayonlar atlasi" sequence="1"
+              web_icon="bakery_process_atlas,static/description/icon.png"
+              action="action_process_atlas"/>
+
+    <menuitem id="menu_atlas_view" name="Atlas" parent="menu_atlas_root" sequence="10"
+              action="action_process_atlas"/>
+    <menuitem id="menu_atlas_ideas" name="G'oyalar banki" parent="menu_atlas_root" sequence="20"
+              action="action_bakery_idea"/>
+
+    <menuitem id="menu_atlas_config" name="Sozlamalar" parent="menu_atlas_root" sequence="90"
+              groups="base.group_system"/>
+    <menuitem id="menu_atlas_processes" name="Jarayonlar va qadamlar" parent="menu_atlas_config" sequence="10"
+              action="action_bakery_process"/>
+    <menuitem id="menu_atlas_roles" name="Rollar" parent="menu_atlas_config" sequence="20"
+              action="action_bakery_role"/>
+    <menuitem id="menu_atlas_canvas" name="Biznes model" parent="menu_atlas_config" sequence="30"
+              action="action_bakery_canvas"/>
+    <menuitem id="menu_atlas_glossary" name="Lug'at" parent="menu_atlas_config" sequence="40"
+              action="action_bakery_glossary"/>
+</odoo>
