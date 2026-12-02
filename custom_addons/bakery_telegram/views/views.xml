@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_telegram" model="ir.ui.view">
+        <field name="name">res.partner.form.telegram</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="telegram_username" invisible="not telegram_chat_id" widget="char"/>
+                <field name="telegram_chat_id" groups="base.group_no_one"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_tree_telegram" model="ir.ui.view">
+        <field name="name">sale.order.list.telegram</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="bakery_channel" optional="show" widget="badge"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_telegram" model="ir.ui.view">
+        <field name="name">sale.order.form.telegram</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="bakery_channel" readonly="1" invisible="not bakery_channel" widget="badge"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_telegram_orders" model="ir.actions.act_window">
+        <field name="name">Telegram buyurtmalari</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('bakery_channel', '=', 'telegram')]</field>
+        <field name="help" type="html">
+            <p>Kafe va do'konlar @TheOldBakeryBot orqali bergan buyurtmalar shu yerda ko'rinadi.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_telegram_orders" name="Telegram buyurtmalari" parent="sale.sale_order_menu"
+              action="action_telegram_orders" sequence="5"/>
+</odoo>

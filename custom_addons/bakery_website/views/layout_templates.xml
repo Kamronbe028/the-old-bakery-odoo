@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sarlavhadagi telefon va email: kompaniya ma'lumotidan -->
+    <template id="header_text_element_bakery" inherit_id="website.header_text_element" name="Bakery header contacts">
+        <xpath expr="//li" position="replace">
+            <li t-attf-class="#{_item_class}">
+                <div t-attf-class="s_text_block #{_div_class} d-flex align-items-center" data-name="Text">
+                    <a t-attf-href="tel:#{res_company.phone}" class="nav-link o_nav-link_secondary p-2">
+                        <i class="fa fa-1x fa-fw fa-phone me-1"/><span class="o_force_ltr"><small t-esc="res_company.phone"/></span>
+                    </a>
+                    <a href="https://t.me/TheOldBakeryBot" target="_blank" class="nav-link o_nav-link_secondary p-2">
+                        <i class="fa fa-1x fa-fw fa-telegram me-1"/><small>B2B buyurtma</small>
+                    </a>
+                </div>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Sarlavhadagi asosiy tugma -->
+    <template id="header_cta_bakery" inherit_id="website.header_call_to_action" name="Bakery CTA">
+        <xpath expr="//a[hasclass('btn_cta')]" position="replace">
+            <a href="/contactus" class="oe_unremovable btn btn-primary btn_cta">Tortga buyurtma</a>
+        </xpath>
+    </template>
+
+    <!-- Futer -->
+    <template id="footer_bakery" inherit_id="website.footer_custom" name="Bakery footer">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo bakery-footer" t-ignore="true" t-if="not no_footer">
+                <section class="s_text_block pt48 pb24" data-snippet="s_text_block">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-4 pb24">
+                                <img src="/bakery_website/static/src/img/emblem.png" alt="The Old Bakery" style="width: 64px; height: 64px;" class="mb-3"/>
+                                <h5 class="bakery-serif">The Old Bakery</h5>
+                                <p class="mb-0">Buvijonlarimizning eski retseptlari, tabiiy xamirturush va har kuni
+                                    ertalab 06:00 da yangi uzilgan non. Toshkentda 2024-yildan beri.</p>
+                            </div>
+                            <div class="col-lg-2 pb24">
+                                <h5>Sahifalar</h5>
+                                <ul class="list-unstyled">
+                                    <li><a href="/">Bosh sahifa</a></li>
+                                    <li><a href="/shop">Do'kon</a></li>
+                                    <li><a href="/#b2b">Kafe va do'konlarga</a></li>
+                                    <li><a href="/contactus">Tort buyurtma</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-3 pb24">
+                                <h5>Ish vaqti</h5>
+                                <ul class="list-unstyled">
+                                    <li>Do'kon: har kuni 06:30 – 21:00</li>
+                                    <li>B2B yetkazish: 05:30 – 07:30</li>
+                                    <li>Buyurtma qabul: 18:00 gacha</li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-3 pb24">
+                                <h5>Bog'lanish</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="fa fa-map-marker fa-fw me-2"/><t t-esc="res_company.street"/>, <t t-esc="res_company.city"/></li>
+                                    <li><i class="fa fa-phone fa-fw me-2"/><a t-attf-href="tel:#{res_company.phone}" t-esc="res_company.phone"/></li>
+                                    <li><i class="fa fa-envelope fa-fw me-2"/><a t-attf-href="mailto:#{res_company.email}" t-esc="res_company.email"/></li>
+                                    <li><i class="fa fa-telegram fa-fw me-2"/><a href="https://t.me/TheOldBakeryBot" target="_blank">@TheOldBakeryBot</a></li>
+                                    <li><i class="fa fa-instagram fa-fw me-2"/><a href="https://instagram.com/theoldbakery.uz" target="_blank">@theoldbakery.uz</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Copyright -->
+    <template id="copyright_bakery" inherit_id="website.footer_copyright_company_name" name="Bakery copyright">
+        <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name me-2 small">© <t t-esc="datetime.date.today().year"/> The Old Bakery. Barcha huquqlar himoyalangan.</span>
+        </xpath>
+    </template>
+</odoo>

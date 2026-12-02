@@ -25,6 +25,8 @@ Novvoyxona ishlab chiqarishi
         "views/cost_views.xml",
         "views/cost_simulation_views.xml",
         "views/menus.xml",
+        "views/mrp_production_views.xml",
+        "report/lot_label.xml",
     ],
     "post_init_hook": "post_init_hook",
     "uninstall_hook": "uninstall_hook",

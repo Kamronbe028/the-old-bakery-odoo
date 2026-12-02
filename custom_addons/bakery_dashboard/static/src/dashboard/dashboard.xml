@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="bakery_dashboard.Dashboard">
+<div class="o_action o_bakery_dashboard">
+    <t t-if="state.data">
+    <header class="bd-head">
+        <div>
+            <h1>Rahbar paneli</h1>
+            <div class="bd-sub"><t t-esc="state.data.company"/> · oxirgi <t t-esc="state.data.period_days"/> kun · narxlar QQS bilan</div>
+        </div>
+        <button class="btn btn-light bd-refresh" t-on-click="() => this.load()" title="Yangilash">
+            <i t-attf-class="fa fa-refresh {{ state.loading ? 'fa-spin' : '' }}"/>
+        </button>
+    </header>
+
+    <!-- KPI plitalari -->
+    <section class="bd-kpis">
+        <div class="bd-kpi bd-click" t-on-click="() => this.openTodayPos()">
+            <div class="bd-kpi-label">Bugungi tushum</div>
+            <div class="bd-kpi-value"><t t-esc="short(k.today_revenue)"/> <small t-esc="cur"/></div>
+            <div class="bd-kpi-foot">
+                <t t-if="k.today_vs_week !== null">
+                    <span t-attf-class="bd-delta {{ k.today_vs_week >= 0 ? 'up' : 'down' }}">
+                        <i t-attf-class="fa {{ k.today_vs_week >= 0 ? 'fa-caret-up' : 'fa-caret-down' }}"/>
+                        <t t-esc="Math.abs(k.today_vs_week).toFixed(0)"/>%
+                    </span> o'tgan hafta shu vaqtga nisbatan
+                </t>
+                <t t-else=""><t t-esc="k.today_checks"/> ta chek</t>
+            </div>
+        </div>
+        <div class="bd-kpi">
+            <div class="bd-kpi-label">30 kunlik tushum</div>
+            <div class="bd-kpi-value"><t t-esc="short(k.period_revenue)"/> <small t-esc="cur"/></div>
+            <div class="bd-kpi-foot">Do'kon <t t-esc="k.pos_share.toFixed(0)"/>% · B2B <t t-esc="(100 - k.pos_share).toFixed(0)"/>% · o'rtacha chek <t t-esc="short(k.avg_check)"/></div>
+        </div>
+        <div class="bd-kpi bd-click" t-on-click="() => this.openCost()">
+            <div class="bd-kpi-label">Yalpi marja</div>
+            <div class="bd-kpi-value"><t t-esc="k.margin_pct.toFixed(1)"/>%</div>
+            <div class="bd-kpi-foot">Yalpi foyda <t t-esc="short(k.gross_profit)"/> <t t-esc="cur"/> (QQSsiz)</div>
+        </div>
+        <div class="bd-kpi bd-click" t-on-click="() => this.openScrap()">
+            <div class="bd-kpi-label">Chiqindi</div>
+            <div class="bd-kpi-value"><t t-esc="k.waste_pct.toFixed(1)"/>%</div>
+            <div class="bd-kpi-foot"><t t-esc="full(k.waste_qty)"/> dona · <t t-esc="short(k.waste_value)"/> <t t-esc="cur"/> tannarx</div>
+        </div>
+        <div class="bd-kpi bd-click" t-on-click="() => this.openReceivables()">
+            <div class="bd-kpi-label">Debitorlik</div>
+            <div class="bd-kpi-value"><t t-esc="short(k.receivable)"/> <small t-esc="cur"/></div>
+            <div class="bd-kpi-foot"><t t-esc="k.receivable_count"/> ta to'lanmagan faktura</div>
+        </div>
+        <div class="bd-kpi bd-click" t-on-click="() => this.openMo()">
+            <div class="bd-kpi-label">Bugungi ishlab chiqarish</div>
+            <div class="bd-kpi-value"><t t-esc="k.mo_today_done"/><small> / <t t-esc="k.mo_today_total"/> MO</small></div>
+            <div class="bd-kpi-foot">30 kunda <t t-esc="full(k.produced_qty)"/> dona pishirildi</div>
+        </div>
+    </section>
+
+    <!-- Trend -->
+    <section class="bd-card bd-wide">
+        <div class="bd-card-head">
+            <h2>Kunlik tushum: B2B va do'kon</h2>
+            <span class="bd-hint">Ustun ustiga olib boring: kun bo'yicha tafsilot</span>
+        </div>
+        <div class="bd-chart bd-chart-tall"><canvas t-ref="trend"/></div>
+    </section>
+
+    <div class="bd-grid">
+        <section class="bd-card">
+            <div class="bd-card-head"><h2>Eng ko'p tushum keltirgan mahsulotlar</h2><span class="bd-hint">QQSsiz, 30 kun</span></div>
+            <div class="bd-chart"><canvas t-ref="top"/></div>
+        </section>
+        <section class="bd-card">
+            <div class="bd-card-head"><h2>Chiqindi: muddati o'tib brakka chiqqanlar</h2><span class="bd-hint">dona, 30 kun</span></div>
+            <div class="bd-chart"><canvas t-ref="waste"/></div>
+        </section>
+    </div>
+
+    <!-- Qarzdorlar -->
+    <section class="bd-card bd-wide">
+        <div class="bd-card-head"><h2>Qarzdor mijozlar</h2><span class="bd-hint">Qatorni bosing: fakturalar ochiladi</span></div>
+        <table class="bd-table">
+            <thead><tr><th>Mijoz</th><th class="text-end">Qarz</th><th></th><th class="text-end">Fakturalar</th><th class="text-end">Eng eskisi</th></tr></thead>
+            <tbody>
+                <tr t-foreach="state.data.debtors" t-as="d" t-key="d.partner_id" class="bd-click" t-on-click="() => this.openReceivables(d.partner_id)">
+                    <td t-esc="d.name"/>
+                    <td class="text-end fw-bold"><t t-esc="full(d.amount)"/> <t t-esc="cur"/></td>
+                    <td class="bd-bar-cell"><div class="bd-bar" t-attf-style="width: {{ (d.amount / maxDebt * 100).toFixed(1) }}%"/></td>
+                    <td class="text-end" t-esc="d.count"/>
+                    <td class="text-end">
+                        <span t-attf-class="bd-age {{ d.days > 14 ? 'late' : '' }}">
+                            <i t-if="d.days > 14" class="fa fa-exclamation-triangle me-1"/><t t-esc="d.days"/> kun
+                        </span>
+                    </td>
+                </tr>
+                <tr t-if="!state.data.debtors.length"><td colspan="5" class="text-muted">Qarzdor yo'q 🎉</td></tr>
+            </tbody>
+        </table>
+    </section>
+    </t>
+</div>
+</t>
+
+</templates>

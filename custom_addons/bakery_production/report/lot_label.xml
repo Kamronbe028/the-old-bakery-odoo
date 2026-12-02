@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 70 x 50 mm termo-stiker -->
+    <record id="paperformat_bakery_label" model="report.paperformat">
+        <field name="name">Novvoyxona yorlig'i 70x50 mm</field>
+        <field name="format">custom</field>
+        <field name="page_width">70</field>
+        <field name="page_height">50</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">2</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_bakery_lot_label" model="ir.actions.report">
+        <field name="name">Partiya yorlig'i (QR)</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bakery_production.report_bakery_lot_label</field>
+        <field name="report_file">bakery_production.report_bakery_lot_label</field>
+        <field name="print_report_name">'Yorliq - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_bakery_label"/>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_bakery_lot_label">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="lot">
+                <t t-set="tmpl" t-value="lot.product_id.product_tmpl_id"/>
+                <t t-set="bom" t-value="tmpl.bakery_bom_id"/>
+                <t t-set="company" t-value="lot.company_id or res_company"/>
+                <div class="page" t-attf-style="page-break-after: {{ 'auto' if lot_last else 'always' }}; font-family: Arial, sans-serif; color: #2b1d12; width: 66mm; height: 46mm; overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="vertical-align: top; padding: 0;">
+                                <div style="font-family: Georgia, serif; font-size: 8pt; font-weight: bold; color: #5c2e0e; letter-spacing: 0.5px;">
+                                    THE OLD BAKERY
+                                </div>
+                                <div style="font-size: 11pt; font-weight: bold; line-height: 1.15; margin-top: 1mm;" t-esc="lot.product_id.name"/>
+                                <div style="font-size: 7pt; margin-top: 1.5mm;">
+                                    Partiya: <b t-esc="lot.name"/>
+                                </div>
+                                <div style="font-size: 7pt;">
+                                    Tayyorlangan: <b t-esc="context_timestamp(lot.create_date).strftime('%d.%m.%Y %H:%M')"/>
+                                </div>
+                                <div t-if="lot.expiration_date" style="font-size: 8pt; margin-top: 1mm; padding: 0.6mm 1.2mm; background: #5c2e0e; color: #fff7ed; display: inline-block; border-radius: 1mm;">
+                                    Yaroqli: <b t-esc="context_timestamp(lot.expiration_date).strftime('%d.%m.%Y')"/> gacha
+                                </div>
+                            </td>
+                            <td style="width: 20mm; vertical-align: top; text-align: right; padding: 0;">
+                                <img t-att-src="lot._bakery_qr_data_uri()"
+                                     style="width: 19mm; height: 19mm;"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <div t-if="bom" style="font-size: 5.5pt; line-height: 1.25; margin-top: 1.2mm; border-top: 0.2mm solid #c9b8a3; padding-top: 0.8mm;">
+                        <b>Tarkibi:</b>
+                        <t t-esc="', '.join(bom.bom_line_ids.filtered(lambda l: l.product_id.categ_id.name != 'Qadoq').mapped('product_id.name'))"/>.
+                        Quruq, salqin joyda saqlang.
+                    </div>
+                    <div style="font-size: 5.5pt; color: #7a6a58; margin-top: 0.6mm;">
+                        <t t-esc="company.street or ''"/>, <t t-esc="company.city or ''"/> | <t t-esc="company.phone or ''"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

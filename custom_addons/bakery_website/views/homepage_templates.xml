@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="homepage_content" name="The Old Bakery: bosh sahifa">
+        <t t-set="products" t-value="request.env['product.template'].sudo().search([('is_published', '=', True), ('sale_ok', '=', True)], limit=8, order='list_price asc')"/>
+        <t t-set="currency" t-value="request.website.currency_id"/>
+
+        <!-- 1. Hero -->
+        <section class="bakery-hero">
+            <div class="container">
+                <div class="bakery-hero-text">
+                    <span class="bakery-eyebrow">Toshkent · har kuni 06:00 dan</span>
+                    <h1 class="bakery-serif">Eski retseptlar.<br/>Issiq non.</h1>
+                    <p class="lead">Tabiiy xamirturush, kimyoviy qo'shimchalarsiz. Tandir patiri, fransuzcha
+                        kruassan va buvijonlarimizning medovigi — har kuni ertalab yangi uziladi.</p>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a href="/shop" class="btn btn-primary btn-lg">Mahsulotlarni ko'rish</a>
+                        <a href="/contactus" class="btn btn-outline-light btn-lg">Tortga buyurtma</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Afzalliklar -->
+        <section class="bakery-features py-5">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-lg-3">
+                        <div class="bakery-feature-icon"><i class="fa fa-leaf"/></div>
+                        <h5>Tabiiy tarkib</h5>
+                        <p class="small mb-0">Un, suv, tuz va tabiiy xamirturush. Konservant yo'q.</p>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="bakery-feature-icon"><i class="fa fa-fire"/></div>
+                        <h5>Tandir va pech</h5>
+                        <p class="small mb-0">Tungi smena 02:00 da boshlanadi, 06:00 da non tayyor.</p>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="bakery-feature-icon"><i class="fa fa-qrcode"/></div>
+                        <h5>Har partiyada QR</h5>
+                        <p class="small mb-0">Qachon pishgani va yaroqlilik muddati yorliqda yozilgan.</p>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="bakery-feature-icon"><i class="fa fa-truck"/></div>
+                        <h5>07:30 gacha yetkazish</h5>
+                        <p class="small mb-0">Kafe va do'konlarga har kuni ertalab, o'z mashinalarimizda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Mahsulotlar -->
+        <section class="bakery-products py-5">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-end mb-4">
+                    <div>
+                        <span class="bakery-eyebrow dark">Bugun pechdan</span>
+                        <h2 class="bakery-serif mb-0">Mahsulotlarimiz</h2>
+                    </div>
+                    <a href="/shop" class="btn btn-link">Barchasi →</a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-6 col-md-4 col-lg-3" t-foreach="products" t-as="p">
+                        <a t-att-href="p.website_url" class="bakery-card">
+                            <div class="bakery-card-img">
+                                <img t-att-src="'/web/image/product.template/%s/image_512' % p.id" t-att-alt="p.name" loading="lazy"/>
+                            </div>
+                            <div class="bakery-card-body">
+                                <div class="bakery-card-title" t-esc="p.name"/>
+                                <div class="bakery-card-price"><t t-esc="'{:,.0f}'.format(p.list_price).replace(',', ' ')"/> <t t-esc="currency.symbol"/></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Tarix -->
+        <section class="bakery-story py-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5 text-center">
+                        <img src="/bakery_website/static/src/img/emblem.png" alt="The Old Bakery" class="img-fluid" style="max-width: 280px;"/>
+                    </div>
+                    <div class="col-lg-7">
+                        <span class="bakery-eyebrow dark">Bizning hikoya</span>
+                        <h2 class="bakery-serif">Buvijonning daftaridan boshlangan novvoyxona</h2>
+                        <p>The Old Bakery bitta g'oyadan boshlandi: shahar dasturxoniga kimyoviy qo'shimchalarsiz,
+                            eski retseptlar asosidagi nonni qaytarish. Bugun bizda 16 kishilik jamoa, tandir va
+                            konveksion pechlar, har kuni 1 000 dan ortiq non va pishiriq.</p>
+                        <p class="mb-0">Har bir retsept aniq grammlarda yozilgan, har bir partiyaning qachon
+                            pishgani va qachongacha yaroqliligi kuzatiladi. Sifat tasodif emas, tizim.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. B2B -->
+        <section id="b2b" class="bakery-b2b py-5">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="bakery-eyebrow">Kafe, restoran va do'konlar uchun</span>
+                        <h2 class="bakery-serif text-white">Ertangi buyurtmani Telegram'da bering</h2>
+                        <p class="lead mb-0">@TheOldBakeryBot orqali 18:00 gacha buyurtma bering — ertaga 07:30 gacha
+                            eshigingizda. Ulgurji narxlar, kunlik yetkazish, buyurtma holatini botda kuzatasiz.</p>
+                    </div>
+                    <div class="col-lg-5 text-lg-end">
+                        <a href="https://t.me/TheOldBakeryBot" target="_blank" class="btn btn-light btn-lg">
+                            <i class="fa fa-telegram me-2"/>Botni ochish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>
