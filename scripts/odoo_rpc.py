@@ -1,7 +1,7 @@
 """Kichik JSON-RPC yordamchisi: The Old Bakery bazasi bilan ishlash uchun.
 
-Sozlamalar muhit o'zgaruvchilaridan olinadi (lokal dev uchun standart qiymatlar bor):
-    ODOO_URL, ODOO_DB, ODOO_USER, ODOO_PASSWORD
+Sozlamalar muhit o'zgaruvchilaridan olinadi:
+    ODOO_URL, ODOO_DB, ODOO_USER, ODOO_PASSWORD (parol majburiy, kodda saqlanmaydi)
 """
 import json
 import os
@@ -10,7 +10,7 @@ import urllib.request
 URL = os.environ.get("ODOO_URL", "http://localhost:8069")
 DB = os.environ.get("ODOO_DB", "the_old_bakery")
 USER = os.environ.get("ODOO_USER", "admin")
-PASSWORD = os.environ.get("ODOO_PASSWORD", "admin")
+PASSWORD = os.environ.get("ODOO_PASSWORD", "")
 
 
 def _call(service, method, *args):
@@ -28,6 +28,8 @@ def _call(service, method, *args):
 
 class Odoo:
     def __init__(self):
+        if not PASSWORD:
+            raise RuntimeError("ODOO_PASSWORD muhit o'zgaruvchisini o'rnating")
         self.uid = _call("common", "login", DB, USER, PASSWORD)
         if not self.uid:
             raise RuntimeError("Login muvaffaqiyatsiz")
