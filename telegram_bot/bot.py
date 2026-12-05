@@ -35,7 +35,7 @@ def load_env():
 
 load_env()
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-ODOO_URL = os.environ.get("ODOO_URL", "http://localhost:8069")
+ODOO_URL = os.environ.get("ODOO_URL", "http://127.0.0.1:8069")
 ODOO_DB = os.environ.get("ODOO_DB", "the_old_bakery")
 ODOO_USER = os.environ.get("ODOO_USER", "admin")
 ODOO_PASSWORD = os.environ["ODOO_PASSWORD"]

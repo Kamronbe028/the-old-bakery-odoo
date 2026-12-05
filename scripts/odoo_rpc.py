@@ -7,7 +7,7 @@ import json
 import os
 import urllib.request
 
-URL = os.environ.get("ODOO_URL", "http://localhost:8069")
+URL = os.environ.get("ODOO_URL", "http://127.0.0.1:8069")
 DB = os.environ.get("ODOO_DB", "the_old_bakery")
 USER = os.environ.get("ODOO_USER", "admin")
 PASSWORD = os.environ.get("ODOO_PASSWORD", "")
